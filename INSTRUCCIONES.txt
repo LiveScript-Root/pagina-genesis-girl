@@ -13,3 +13,5 @@ La imagen del apartado de Free Fire ya tiene el estilo gamer morado. Ya no inclu
 IMPORTANTE: NO SE SUBIO NADA A GITHUB EN ESTA VERSION.
 El ZIP contiene material de exhibicion ya suministrado; NO son originales privados.
 Una pagina web publica NO puede impedir por completo capturas o copias de archivos visibles, aunque se escondan los botones de descargar.
+
+V6: Los videos muestran miniaturas reales. Para generar nuevas miniaturas instala ffmpeg y ejecuta ACTUALIZAR_GALERIA.ps1. Las redes aparecen agrupadas y el WhatsApp de capturas se configura en config/content.js.

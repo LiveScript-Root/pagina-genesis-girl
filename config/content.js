@@ -1,10 +1,12 @@
 /* SOLO CONFIGURACIÓN PÚBLICA. No escribir contraseñas, direcciones privadas o claves. */
 window.GENESIS_CONTENT = {
   site: {
-    intro: 'Me gusta coquetear, provocar un poquito y dejarte con ganas de saber más. 😏💋 ¿Te quedas conmigo?',
+    intro: 'Holaaa, bebé 💋 Si llegaste hasta aquí, ya sabes que no soy tan inocente como parezco... 😏 Ven, que te cuento dónde encontrarme.',
     // Cuando tengas un video, guárdalo en VIDEO PERFIL y ejecuta ACTUALIZAR_GALERIA.ps1.
     heroVideo: 'VIDEO PERFIL/2026-09-20_000002773.mp4',
   },
+  // WhatsApp personal para enviar capturas; se activa cuando tengamos el enlace.
+  whatsappCapture: '',
   socials: [
     {id:'telegram-oficial', name:'Canal oficial', subtitle:'Telegram · Ven a mi canal principal', url:'', platform:'telegram', icon:'telegram', featured:true},
     {id:'telegram-respaldos', name:'Canales de respaldo', subtitle:'Telegram · No me pierdas la pista', url:'', platform:'telegram', icon:'telegram'},
