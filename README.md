@@ -1,4 +1,4 @@
-# GenesiGirl V5 - preparada para tus archivos
+# GenesiGirl V17 — enlaces configurados
 
 Web estática local con acceso 18+ básico, video de portada pendiente, redes sociales destacadas, galería compartida, cinta en movimiento y Free Fire al final.
 
@@ -27,3 +27,6 @@ Las seis portadas .webp miden 2160 x 3840 píxeles. Son fotogramas reales de vid
 ### WhatsApp personal
 
 El enlace `https://wa.me/qr/REDJXRLDGAYMJ1?s=r` se utiliza **solamente** para el contacto personal y para el botón de enviar captura de diamantes. No es un grupo ni canal. El visitante deberá adjuntar la captura manualmente.
+
+## Enlaces configurados (V17)
+`config/content.js` administra los enlaces. Para un destino directo utiliza `url`; para varias opciones utiliza `links`. Los respaldos y los ocho accesos de Unlockt.me se despliegan en el apartado de redes, sin numeración ni títulos de contenidos inventados. WhatsApp sigue siendo un enlace personal.

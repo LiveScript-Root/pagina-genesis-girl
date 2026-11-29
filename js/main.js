@@ -35,31 +35,51 @@
   const notice=element('div','app-toast');notice.setAttribute('role','status');notice.setAttribute('aria-live','polite');document.body.append(notice);
   let noticeTimer;
   function showNotice(msg){notice.textContent=msg;notice.classList.add('visible');clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>notice.classList.remove('visible'),3300);}
-  // Un solo panel de enlaces: cada red tiene su boton sin cabeceras repetidas.
+  // Un solo apartado: accesos directos y desplegables para múltiples enlaces.
   const socialItems=new Map((config.socials||[]).map(s=>[s.id,s]));
   const socialOrder=['telegram-oficial','telegram-respaldos','telegram-stars','whatsapp-contacto','tiktok','pagos'];
+  const ornaments=['💜','✨','💋','🔥','🌙','🖤','🌹','🔓'];
   for(const id of socialOrder){
     const social=socialItems.get(id);if(!social)continue;
     const platform=knownPlatform.has(social.platform)?social.platform:'telegram';
     const href=safeUrl(social.url);
-    const card=element(href?'a':'button','network-link social-'+platform+(href?'':' pending')+(id==='telegram-oficial'?' is-primary':''));
-    if(href){card.href=href;card.target='_blank';card.rel='noopener noreferrer external';card.referrerPolicy='no-referrer';}
-    else{card.type='button';card.addEventListener('click',()=>showNotice('El enlace de '+social.name+' aún no está disponible.'));}
+    const options=Array.isArray(social.links)?social.links.filter(item=>item&&safeUrl(item.url)):[];
+    const expandable=options.length>0;
+    const wrapper=element('div','network-entry'+(id==='telegram-oficial'?' is-primary':'')+(id==='pagos'?' is-payments':''));
+    const card=element(expandable||!href?'button':'a','network-link social-'+platform+(href||expandable?'':' pending')+(id==='telegram-oficial'?' is-primary':'')+(expandable?' has-options':''));
+    if(!expandable&&href){card.href=href;card.target='_blank';card.rel='noopener noreferrer external';card.referrerPolicy='no-referrer';}
+    else{card.type='button';if(!expandable)card.addEventListener('click',()=>showNotice('El enlace de '+social.name+' aún no está disponible.'));}
     const icon=element('span','network-icon');
     const img=element('img');img.src='assets/icons/'+(knownIcon[social.icon]||'unlock')+'.svg';img.alt='';img.width=29;img.height=29;icon.append(img);
-    const words=element('span','network-words');
-    const heading=element('span','social-name-row');
+    const words=element('span','network-words'), heading=element('span','social-name-row');
     heading.append(element('strong','',social.name));
-    if(id==='telegram-oficial'){
-      const official=element('span','social-verified','✓');official.title='Canal oficial de GenesiGirl';official.setAttribute('aria-label','Canal oficial');heading.append(official);
-    }
-    if(id==='telegram-stars'){
-      const vip=element('span','social-vip-star','★');vip.title='Canal VIP por Stars';vip.setAttribute('aria-label','VIP por Stars');heading.append(vip);
-    }
+    if(id==='telegram-oficial'){const verified=element('span','social-verified','✓');verified.title='Canal oficial de GenesiGirl';verified.setAttribute('aria-label','Canal oficial');heading.append(verified);}
+    if(id==='telegram-stars'){const star=element('span','social-vip-star','★');star.title='Canal VIP por Stars';star.setAttribute('aria-label','VIP por Stars');heading.append(star);}
     const subtitle=(social.subtitle||'').replace(/^(Telegram|WhatsApp|TikTok)\s*·\s*/i,'');
     words.append(heading,element('small','',subtitle));
-    const action=element('span','network-action',href?'Entrar':'Ver');action.setAttribute('aria-hidden','true');
-    card.append(icon,words,action);socialLinks.append(card);
+    const closedLabel=id==='pagos'?'Explorar':'Elegir';
+    const action=element('span','network-action',expandable?closedLabel:(href?'Entrar':'Ver'));action.setAttribute('aria-hidden','true');
+    card.append(icon,words,action);wrapper.append(card);
+    if(expandable){
+      const choices=element('div','network-choices '+(id==='pagos'?'choices-payments':'choices-backups'));
+      choices.id='enlaces-'+id;choices.hidden=true;choices.setAttribute('role','group');choices.setAttribute('aria-label',social.name);
+      card.setAttribute('aria-expanded','false');card.setAttribute('aria-controls',choices.id);
+      const choicesGrid=element('div','network-choices-grid');
+      options.forEach((choice,i)=>{
+        const option=element('a','network-choice');
+        option.href=safeUrl(choice.url);option.target='_blank';option.rel='noopener noreferrer external';option.referrerPolicy='no-referrer';
+        option.setAttribute('aria-label',id==='pagos'?'Abrir contenido exclusivo':'Entrar a un canal de respaldo');
+        const symbol=element('span','choice-symbol',id==='pagos'?ornaments[i%ornaments.length]:'↗');symbol.setAttribute('aria-hidden','true');
+        option.append(symbol,element('span','choice-label',id==='pagos'?'Desbloquear':'Entrar al canal'));
+        choicesGrid.append(option);
+      });
+      choices.append(choicesGrid);wrapper.append(choices);
+      card.addEventListener('click',()=>{
+        const opening=card.getAttribute('aria-expanded')!=='true';
+        card.setAttribute('aria-expanded',String(opening));choices.hidden=!opening;action.textContent=opening?'Cerrar':closedLabel;
+      });
+    }
+    socialLinks.append(wrapper);
   }
   const galleryGrid=byId('galleryGrid');const gallery=(window.GENESIS_GALLERY||[]).filter(item=>item&&(item.type==='photo'||item.type==='video')&&!!localPath(item.src));
   for(const item of gallery){

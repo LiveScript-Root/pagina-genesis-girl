@@ -150,3 +150,24 @@ body.is-locked .music-toggle{display:none}
 
 /* V14: control de musica arriba a la izquierda, debajo del encabezado. */
 @media(max-width:720px){.music-toggle{top:calc(77px + env(safe-area-inset-top,0px));left:12px;right:auto;bottom:auto}}
+
+/* V17: redes y todos los enlaces en un unico apartado, sin ventanas emergentes */
+.social-hub-unified .network-entry{min-width:0;display:flex;flex-direction:column}
+.social-hub-unified .network-entry.is-primary,.social-hub-unified .network-entry.is-payments{grid-column:1/-1}
+.social-hub-unified .network-entry>.network-link{width:100%;flex:1}
+.social-hub-unified .network-entry>.network-link.is-primary{grid-column:auto}
+.social-hub-unified .network-link.has-options[aria-expanded="true"]{border-color:#ca72f8;box-shadow:0 0 22px #aa35df3d}
+.social-hub-unified .network-link.has-options[aria-expanded="true"] .network-action{background:#7f2fb542}
+.network-choices{padding:12px 4px 3px}
+.network-choices-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.choices-payments .network-choices-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.network-choice{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px 10px;min-height:48px;border-radius:12px;border:1px solid #a14fda70;background:linear-gradient(135deg,#291337,#180d25);color:#f9e6ff;font-size:12px;font-weight:750;text-align:center;transition:border-color .2s,transform .2s,box-shadow .2s;touch-action:manipulation}
+.network-choice:hover,.network-choice:focus-visible{border-color:#e1a0ff;box-shadow:0 0 20px #c548ef41;transform:translateY(-2px)}
+.network-choice:active{transform:translateY(0) scale(.98)}
+.choices-backups .network-choice{background:linear-gradient(120deg,#102b44,#16122a);border-color:#2aabee80}
+.choices-payments .network-choice{background:linear-gradient(125deg,#311435,#1d0d2c);border-color:#bc4fed80}
+.choice-symbol{font-size:17px;line-height:1;flex:none}
+.choice-label{white-space:nowrap}
+@media(max-width:720px){.social-hub-unified .network-entry.is-primary,.social-hub-unified .network-entry.is-payments{grid-column:auto}.choices-payments .network-choices-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.network-choices{padding:9px 2px 3px}.network-choice{font-size:11px;min-height:46px;padding:9px 6px;gap:5px}.choice-symbol{font-size:15px}}
+@media(max-width:365px){.network-choices-grid,.choices-payments .network-choices-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.network-choice{transition:none}}
