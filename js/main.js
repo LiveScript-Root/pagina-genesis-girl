@@ -38,7 +38,6 @@
   // Un solo apartado: accesos directos y desplegables para múltiples enlaces.
   const socialItems=new Map((config.socials||[]).map(s=>[s.id,s]));
   const socialOrder=['telegram-oficial','telegram-respaldos','telegram-stars','whatsapp-contacto','tiktok','pagos'];
-  const ornaments=['💜','✨','💋','🔥','🌙','🖤','🌹','🔓'];
   for(const id of socialOrder){
     const social=socialItems.get(id);if(!social)continue;
     const platform=knownPlatform.has(social.platform)?social.platform:'telegram';
@@ -65,12 +64,12 @@
       choices.id='enlaces-'+id;choices.hidden=true;choices.setAttribute('role','group');choices.setAttribute('aria-label',social.name);
       card.setAttribute('aria-expanded','false');card.setAttribute('aria-controls',choices.id);
       const choicesGrid=element('div','network-choices-grid');
-      options.forEach((choice,i)=>{
+      options.forEach(choice=>{
         const option=element('a','network-choice');
         option.href=safeUrl(choice.url);option.target='_blank';option.rel='noopener noreferrer external';option.referrerPolicy='no-referrer';
         option.setAttribute('aria-label',id==='pagos'?'Abrir contenido exclusivo':'Entrar a un canal de respaldo');
-        const symbol=element('span','choice-symbol',id==='pagos'?ornaments[i%ornaments.length]:'↗');symbol.setAttribute('aria-hidden','true');
-        option.append(symbol,element('span','choice-label',id==='pagos'?'Desbloquear':'Entrar al canal'));
+        const label=id==='pagos'?'DESBLOQUEAR 🔒':(choice.label||'Entrar al canal');
+        option.append(element('span','choice-label',label));
         choicesGrid.append(option);
       });
       choices.append(choicesGrid);wrapper.append(choices);
