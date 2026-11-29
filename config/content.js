@@ -4,7 +4,7 @@ window.GENESIS_CONTENT = {
     intro: 'Holaaa, bebé 💋 Si llegaste hasta aquí, ya sabes que no soy tan inocente como parezco... 😏 Ven, que te cuento dónde encontrarme.',
     // Cuando tengas un video, guárdalo en VIDEO PERFIL y ejecuta ACTUALIZAR_GALERIA.ps1.
     backgroundAudio: '', // Ruta local de audio autorizado: assets/audio/archivo.mp3
-    backgroundVolume: 0.07, // 7 %: musica tenue
+    backgroundVolume: 0.08, // Música ambiental original a volumen suave
     heroVideo: 'VIDEO PERFIL/2026-09-20_000002773.mp4',
   },
   // WhatsApp PERSONAL. No utilizar este enlace para un grupo o canal.

@@ -138,12 +138,12 @@ img,video{max-width:100%;}
 @media(max-width:720px){.social-hub-unified{grid-template-columns:1fr;gap:11px;padding:13px;border-radius:20px}.social-hub-unified .network-link.is-primary{grid-column:auto}.social-hub-unified .network-link{min-height:83px;padding:11px 12px;gap:11px;border-radius:15px}.social-hub-unified .network-icon{width:43px;height:43px;flex-basis:43px;border-radius:12px}.social-hub-unified .network-icon img{width:26px;height:26px}.social-hub-unified .network-words strong{font-size:14px}.social-hub-unified .network-words small{font-size:11px}.social-hub-unified .network-action{min-width:53px;font-size:12px;padding:8px 9px}.social-intro{margin-bottom:24px}}
 @media(prefers-reduced-motion:reduce){.social-hub-unified:before{animation:none}.social-hub-unified .network-link:before{transition:none}}
 
-/* V10 — lluvia ambiental MUY transparente, sin bloquear la interacción */
-.rain-overlay{position:fixed;inset:0;width:100%;height:100%;z-index:510;opacity:.20;pointer-events:none;touch-action:none;user-select:none;mix-blend-mode:screen;contain:strict}
-body.is-locked .rain-overlay{opacity:.10}
-body.is-unlocked .rain-overlay{opacity:.20}
-.music-toggle{position:fixed;right:17px;bottom:19px;z-index:520;display:inline-flex;align-items:center;gap:7px;padding:10px 14px;border:1px solid #a950d87f;border-radius:999px;background:#190b28ec;color:#f5dafa;font-size:12px;font-weight:800;box-shadow:0 4px 25px #8227c63d;backdrop-filter:blur(10px);transition:box-shadow .2s,transform .2s}
-.music-toggle:hover{box-shadow:0 0 24px #aa39fc70;transform:translateY(-2px)}
-.music-toggle[aria-pressed="true"]{border-color:#c58aed;color:#fff}
+
+/* V11: gotas visibles pero TRANSPARENTES; nunca interceptan clics. */
+.rain-overlay{position:fixed;inset:0;width:100%;height:100%;z-index:510;opacity:.58;pointer-events:none!important;user-select:none;mix-blend-mode:screen}
+body.is-locked .rain-overlay,body.is-unlocked .rain-overlay{opacity:.58}
+.music-toggle{position:fixed;right:14px;bottom:max(16px,env(safe-area-inset-bottom));z-index:520;display:inline-flex;align-items:center;justify-content:center;min-height:44px;gap:7px;padding:10px 15px;border:1px solid #b06ff6;border-radius:999px;background:#190b28f0;color:#f5dafa;font-size:12px;font-weight:800;box-shadow:0 4px 24px #8227c64d;backdrop-filter:blur(10px);transition:box-shadow .2s,transform .2s}
+.music-toggle:hover{box-shadow:0 0 25px #aa39fc75;transform:translateY(-2px)}
+.music-toggle[aria-pressed="true"]{border-color:#d69cfa;color:#fff}
 body.is-locked .music-toggle{display:none}
-@media(prefers-reduced-motion:reduce){.rain-overlay{display:none!important}.music-toggle{transition:none}}
+@media(prefers-reduced-motion:reduce){.music-toggle{transition:none}}
