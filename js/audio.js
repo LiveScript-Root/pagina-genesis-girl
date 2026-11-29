@@ -16,7 +16,7 @@
   document.body.append(button);
   let ctx = null, source = null, master = null, licensed = null;
   let wanted = false, pausedByVideo = false, initializing = false;
-  const gainValue = Math.min(.12, Math.max(.025, Number(settings.backgroundVolume) || .08));
+  const gainValue = Math.min(.85, Math.max(.05, Number(settings.backgroundVolume) || .75));
   const notes = [
     [220,261.63,329.63],[174.61,220,261.63],
     [130.81,164.81,196],[196,246.94,293.66]
@@ -71,7 +71,7 @@
     source.loop = true;
     source.connect(master);
     source.start();
-    ctx.suspend(); // se reanuda exclusivamente por gesto del visitante
+    // La fuente se crea únicamente tras un gesto del visitante.
   }
   function play() {
     if (initializing || pausedByVideo) return;
