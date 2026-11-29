@@ -1,124 +1,131 @@
 "use strict";
-// Música ambiental ORIGINAL de demostración. No se incluye la grabación comercial.
+// GenesiGirl: reproduccion ambiental de Pacto Remix suministrado por el propietario.
+// La version web esta optimizada y dividida para facilitar la publicacion en GitHub.
+// Safari/iOS requieren una interaccion para habilitar audio. Se realiza al confirmar 18+.
 (() => {
-  const settings = window.GENESIS_CONTENT?.site || {};
-  const licensedPath = (typeof settings.backgroundAudio === "string" &&
-     /^assets\/audio\/[\w.-]+\.(?:mp3|m4a|ogg|wav)$/i.test(settings.backgroundAudio))
-     ? settings.backgroundAudio : "";
-  const AudioContextType = window.AudioContext || window.webkitAudioContext;
-  if (!AudioContextType && !licensedPath) return;
-  const button = document.createElement("button");
-  button.type = "button";
-  button.className = "music-toggle";
-  button.setAttribute("aria-label", "Activar música ambiental");
-  button.setAttribute("aria-pressed", "false");
-  button.textContent = "♫ Activar música";
-  document.body.append(button);
-  let ctx = null, source = null, master = null, licensed = null;
-  let wanted = false, pausedByVideo = false, initializing = false;
-  const gainValue = Math.min(.85, Math.max(.05, Number(settings.backgroundVolume) || .75));
-  const notes = [
-    [220,261.63,329.63],[174.61,220,261.63],
-    [130.81,164.81,196],[196,246.94,293.66]
-  ];
-  // Melodía suave y original, diseñada para repetirse sin cortes audibles.
-  const melody = [659.25,523.25,440,523.25,440,392,329.63,392,392,329.63,523.25,659.25,493.88,587.33,392,493.88];
-  function makeLoop(context) {
-    const sampleRate = context.sampleRate, duration = 9.6;
-    const size = Math.round(sampleRate * duration);
-    const buffer = context.createBuffer(1, size, sampleRate);
-    const data = buffer.getChannelData(0);
-    for (let i=0; i<size; i++) {
-      const t = i/sampleRate, bar = Math.min(3, Math.floor(t/2.4));
-      const within = t - bar*2.4, chord = notes[bar];
-      const soften = Math.min(1, within*8, (2.4-within)*8);
-      let pad = 0;
-      for (let k=0; k<chord.length; k++) {
-        const f = chord[k];
-        pad += (Math.sin(2*Math.PI*f*t) + .11*Math.sin(4*Math.PI*f*t)) * .14;
-      }
-      const step = Math.floor(t/.6), elapsed = t-step*.6, frequency = melody[Math.min(step,15)];
-      const attack = 1-Math.exp(-elapsed*34);
-      const bell = attack*Math.exp(-elapsed*6.3) *
-        (Math.sin(2*Math.PI*frequency*elapsed) + .16*Math.sin(2*Math.PI*frequency*3*elapsed))*.20;
-      const bass = Math.sin(2*Math.PI*(chord[0]/2)*t) * .08;
-      const loopFade = Math.min(1,t/.06,(duration-t)/.06);
-      data[i] = (pad*soften + bass*soften + bell)*Math.max(0,loopFade);
+  const options = window.GENESIS_CONTENT?.site || {};
+  const parts = Array.isArray(options.backgroundAudioParts) ?
+    options.backgroundAudioParts.filter(p => /^assets\/audio\/pacto\/part\d{2}\.b64$/.test(p)) : [];
+  if (!parts.length) return;
+  const Context = window.AudioContext || window.webkitAudioContext;
+  if (!Context) return;
+  const toggle = document.createElement("button");
+  toggle.type = "button";
+  toggle.className = "music-toggle";
+  toggle.setAttribute("aria-pressed", "false");
+  toggle.setAttribute("aria-label", "Reproducir Pacto Remix de fondo");
+  toggle.textContent = "♫ Reproducir música";
+  document.body.append(toggle);
+
+  let ctx = null, gain = null, source = null, decoded = null, decoding = null;
+  let enabled = false, pausedForVideo = false, failure = false;
+  const volume = Math.max(.025, Math.min(.18, Number(options.backgroundVolume) || .095));
+  const partDownload = Promise.all(parts.map(async path => {
+    const response = await fetch(path, {cache:"force-cache", credentials:"same-origin"});
+    if (!response.ok) throw new Error("No se pudo cargar el audio: " + path);
+    const str = (await response.text()).trim();
+    if (!str || !/^[A-Za-z0-9+/=]+$/.test(str)) throw new Error("Datos de audio inválidos");
+    const binary = atob(str);
+    const bytes = new Uint8Array(binary.length);
+    for (let i=0; i<binary.length; ++i) bytes[i] = binary.charCodeAt(i);
+    return bytes;
+  })).then(all => {
+    const length = all.reduce((sum, bytes) => sum + bytes.length, 0);
+    const merged = new Uint8Array(length);
+    let offset = 0;
+    for (const bytes of all) { merged.set(bytes, offset); offset += bytes.length; }
+    return merged.buffer;
+  });
+  // La carga ocurre mientras el visitante visualiza el acceso 18+.
+  partDownload.catch(() => { failure = true; display(); });
+
+  function display() {
+    const isPlaying = enabled && !!source && !!ctx && ctx.state === "running" && !pausedForVideo;
+    toggle.setAttribute("aria-pressed", String(isPlaying));
+    if (failure) {
+      toggle.textContent = "♫ Error de música";
+      toggle.setAttribute("aria-label", "Música no disponible");
+    } else if (enabled && !decoded) {
+      toggle.textContent = "♫ Cargando música";
+      toggle.setAttribute("aria-label", "Cargando Pacto Remix");
+    } else if (isPlaying) {
+      toggle.textContent = "♫ Pausar música";
+      toggle.setAttribute("aria-label", "Pausar Pacto Remix");
+    } else {
+      toggle.textContent = "♫ Reproducir música";
+      toggle.setAttribute("aria-label", "Reproducir Pacto Remix");
     }
-    return buffer;
   }
-  function updateButton() {
-    const playing = wanted && ((licensed && !licensed.paused) || (ctx && ctx.state === "running"));
-    button.setAttribute("aria-pressed", String(!!playing));
-    button.textContent = playing ? "♫ Pausar música" : "♫ Activar música";
-    button.setAttribute("aria-label", playing ? "Pausar música ambiental" : "Activar música ambiental");
+  function ensureContext() {
+    if (ctx) return;
+    ctx = new Context();
+    gain = ctx.createGain();
+    gain.gain.value = volume;
+    gain.connect(ctx.destination);
   }
-  function initialize() {
-    if (licensedPath) {
-      licensed = document.createElement("audio");
-      licensed.src = licensedPath; licensed.loop = true; licensed.preload = "none";
-      licensed.volume = gainValue;
-      licensed.addEventListener("play", updateButton);
-      licensed.addEventListener("pause", updateButton);
-      return;
-    }
-    ctx = new AudioContextType();
-    master = ctx.createGain();
-    master.gain.value = gainValue;
-    master.connect(ctx.destination);
+  function startSource() {
+    if (!enabled || pausedForVideo || !ctx || !decoded || source) return;
     source = ctx.createBufferSource();
-    source.buffer = makeLoop(ctx);
+    source.buffer = decoded;
     source.loop = true;
-    source.connect(master);
-    source.start();
-    // La fuente se crea únicamente tras un gesto del visitante.
+    source.connect(gain);
+    source.start(0);
+    display();
   }
-  function play() {
-    if (initializing || pausedByVideo) return;
-    wanted = true;
-    if (!ctx && !licensed) initialize();
-    initializing = true;
-    const operation = licensed ? licensed.play() : ctx.resume();
-    Promise.resolve(operation).catch(() => {}).finally(() => {
-      initializing = false;
-      updateButton();
-    });
-    updateButton();
+  function enable() {
+    if (failure) { display(); return; }
+    enabled = true;
+    ensureContext();
+    // Resume síncrono desde el gesto: fundamental en Safari iPhone.
+    ctx.resume().catch(() => {});
+    if (decoded) {
+      startSource();
+    } else if (!decoding) {
+      decoding = partDownload.then(buffer => ctx.decodeAudioData(buffer)).then(result => {
+        decoded = result;
+        if (enabled && !pausedForVideo) {
+          ctx.resume().catch(() => {});
+          startSource();
+        }
+        display();
+      }).catch(() => { failure = true; display(); });
+    }
+    display();
   }
   function pause() {
-    wanted = false;
-    if (licensed) licensed.pause();
-    if (ctx && ctx.state === "running") ctx.suspend();
-    updateButton();
+    enabled = false;
+    if (ctx && ctx.state === "running") ctx.suspend().catch(() => {});
+    display();
   }
-  button.addEventListener("click", () => wanted ? pause() : play());
-  // El botón 18+ cuenta como interacción válida para audio en iOS/Safari.
-  document.getElementById("ageAccept")?.addEventListener("click", play);
-  // Si la sesión ya fue confirmada, se inicia al primer toque posterior.
+  toggle.addEventListener("click", () => enabled ? pause() : enable());
+  const confirm = document.getElementById("ageAccept");
+  confirm?.addEventListener("click", enable);
+  // Cuando la edad ya estaba aceptada, el primer toque reactiva la pista.
   document.addEventListener("pointerdown", event => {
-    if (!wanted && !document.body.classList.contains("is-locked") && !event.target.closest(".music-toggle")) play();
-  }, { once: true, passive: true });
+    if (enabled || document.body.classList.contains("is-locked") || toggle.contains(event.target)) return;
+    enable();
+  }, {once:true, passive:true});
+
   document.addEventListener("play", event => {
-    if (!(event.target instanceof HTMLVideoElement) || event.target.muted || !wanted) return;
-    pausedByVideo = true;
-    if (licensed) licensed.pause();
-    else ctx?.suspend();
-    updateButton();
+    if (!(event.target instanceof HTMLVideoElement) || event.target.muted || !enabled) return;
+    pausedForVideo = true;
+    ctx?.suspend().catch(() => {});
+    display();
   }, true);
-  function resumeAfterVideo(event) {
-    if (!(event.target instanceof HTMLVideoElement) || !wanted || !pausedByVideo) return;
+  const resumeAfterVideo = event => {
+    if (!(event.target instanceof HTMLVideoElement) || !enabled || !pausedForVideo) return;
     if ([...document.querySelectorAll("video")].some(v => !v.muted && !v.paused && !v.ended)) return;
-    pausedByVideo = false;
-    play();
-  }
+    pausedForVideo = false;
+    ctx?.resume().catch(() => {});
+    startSource();
+    display();
+  };
   document.addEventListener("pause", resumeAfterVideo, true);
   document.addEventListener("ended", resumeAfterVideo, true);
   document.addEventListener("visibilitychange", () => {
-    if (document.hidden) {
-      if (licensed) licensed.pause(); else ctx?.suspend();
-    } else if (wanted) {
-      if (licensed) licensed.play().catch(() => {}); else ctx?.resume();
-    }
-    updateButton();
+    if (!ctx) return;
+    if (document.hidden) ctx.suspend().catch(() => {});
+    else if (enabled && !pausedForVideo) ctx.resume().catch(() => {});
+    display();
   });
 })();
