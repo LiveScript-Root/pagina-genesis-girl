@@ -35,34 +35,31 @@
   const notice=element('div','app-toast');notice.setAttribute('role','status');notice.setAttribute('aria-live','polite');document.body.append(notice);
   let noticeTimer;
   function showNotice(msg){notice.textContent=msg;notice.classList.add('visible');clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>notice.classList.remove('visible'),3300);}
-  const groupDefs=[
-    {key:'telegram',title:'Telegram',eyebrow:'MIS CANALES',icon:'telegram',members:['telegram-oficial','telegram-respaldos','telegram-stars']},
-    {key:'whatsapp',title:'WhatsApp',eyebrow:'HABLEMOS',icon:'whatsapp',members:['whatsapp-contacto']},
-    {key:'social',title:'Sígueme y descubre',eyebrow:'MÁS DE MÍ',icon:'unlock',members:['tiktok','pagos']}
-  ];
+  // Un solo panel de enlaces: cada red tiene su boton sin cabeceras repetidas.
   const socialItems=new Map((config.socials||[]).map(s=>[s.id,s]));
-  for(const g of groupDefs){
-    const panel=element('section','network-panel network-'+g.key);panel.setAttribute('aria-label',g.title);
-    const head=element('div','network-head');
-    const headBadge=element('span','network-head-badge');
-    const appIcon=element('img','network-head-icon');appIcon.src='assets/icons/'+g.icon+'.svg';appIcon.alt='';appIcon.width=26;appIcon.height=26;
-    headBadge.append(appIcon);
-    const titleWrap=element('div','network-titlewrap');titleWrap.append(element('small','',g.eyebrow),element('h3','',g.title));
-    head.append(headBadge,titleWrap);panel.append(head);
-    const links=element('div','network-links');
-    for(const id of g.members){
-      const social=socialItems.get(id);if(!social)continue;
-      const platform=knownPlatform.has(social.platform)?social.platform:'telegram';
-      const href=safeUrl(social.url);
-      const card=element(href?'a':'button','network-link social-'+platform+(href?'':' pending'));
-      if(href){card.href=href;card.target='_blank';card.rel='noopener noreferrer external';card.referrerPolicy='no-referrer';}
-      else{card.type='button';card.addEventListener('click',()=>showNotice('El enlace de '+social.name+' aún no está disponible.'));}
-      const icon=element('span','network-icon');const img=element('img');img.src='assets/icons/'+(knownIcon[social.icon]||'unlock')+'.svg';img.alt='';img.width=27;img.height=27;icon.append(img);
-      const words=element('span','network-words');words.append(element('strong','',social.name),element('small','',social.subtitle||''));
-      const action=element('span','network-action',href?'Entrar':'Ver');action.setAttribute('aria-hidden','true');
-      card.append(icon,words,action);links.append(card);
+  const socialOrder=['telegram-oficial','telegram-respaldos','telegram-stars','whatsapp-contacto','tiktok','pagos'];
+  for(const id of socialOrder){
+    const social=socialItems.get(id);if(!social)continue;
+    const platform=knownPlatform.has(social.platform)?social.platform:'telegram';
+    const href=safeUrl(social.url);
+    const card=element(href?'a':'button','network-link social-'+platform+(href?'':' pending')+(id==='telegram-oficial'?' is-primary':''));
+    if(href){card.href=href;card.target='_blank';card.rel='noopener noreferrer external';card.referrerPolicy='no-referrer';}
+    else{card.type='button';card.addEventListener('click',()=>showNotice('El enlace de '+social.name+' aún no está disponible.'));}
+    const icon=element('span','network-icon');
+    const img=element('img');img.src='assets/icons/'+(knownIcon[social.icon]||'unlock')+'.svg';img.alt='';img.width=29;img.height=29;icon.append(img);
+    const words=element('span','network-words');
+    const heading=element('span','social-name-row');
+    heading.append(element('strong','',social.name));
+    if(id==='telegram-oficial'){
+      const official=element('span','social-verified','✓');official.title='Canal oficial de GenesiGirl';official.setAttribute('aria-label','Canal oficial');heading.append(official);
     }
-    panel.append(links);socialLinks.append(panel);
+    if(id==='telegram-stars'){
+      const vip=element('span','social-vip-star','★');vip.title='Canal VIP por Stars';vip.setAttribute('aria-label','VIP por Stars');heading.append(vip);
+    }
+    const subtitle=(social.subtitle||'').replace(/^(Telegram|WhatsApp|TikTok)\s*·\s*/i,'');
+    words.append(heading,element('small','',subtitle));
+    const action=element('span','network-action',href?'Entrar':'Ver');action.setAttribute('aria-hidden','true');
+    card.append(icon,words,action);socialLinks.append(card);
   }
   const galleryGrid=byId('galleryGrid');const gallery=(window.GENESIS_GALLERY||[]).filter(item=>item&&(item.type==='photo'||item.type==='video')&&!!localPath(item.src));
   for(const item of gallery){

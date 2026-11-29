@@ -113,3 +113,27 @@ img,video{max-width:100%;}
 .gallery-video-card.is-playing:after{display:none}
 @media(max-width:620px){.network-panel{padding:15px}.network-link{min-height:78px;padding:11px}.network-icon{width:43px;height:43px;flex-basis:43px}.network-head-badge{width:46px;height:46px;flex-basis:46px}.network-action{padding:8px 10px;font-size:11px}.network-words strong{font-size:14px}.network-words small{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.network-panel::after{animation:none}.network-link,.network-panel,.app-toast{transition:none!important}}
+
+/* V9: Enlaces oficiales en un unico panel; sin encabezados Telegram/WhatsApp duplicados. */
+.social-hub-unified{--hub:#b83cf5;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;position:relative;isolation:isolate;overflow:hidden;padding:21px;border-radius:27px;border:1px solid #ad56e36c;background:linear-gradient(135deg,#170d25 0%,#0f0a1b 56%,#1b0920 100%);box-shadow:0 20px 80px #0008,0 0 44px #a733ed21}
+.social-hub-unified:before{content:"";position:absolute;inset:-40% -20%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 26% 35%,#ad3aff2e,transparent 42%),radial-gradient(ellipse at 83% 70%,#f64e7521,transparent 44%);animation:hub-glow 12s ease-in-out infinite alternate}
+@keyframes hub-glow{from{transform:translate(-2%,-2%) scale(1)}to{transform:translate(3%,3%) scale(1.07)}}
+.social-hub-unified .network-link{--app:#ae4de3;min-height:99px;display:flex;align-items:center;gap:14px;position:relative;border-radius:18px;padding:15px 17px;background:linear-gradient(118deg,color-mix(in srgb,var(--app) 12%,#120a1b),#110a1b 80%);border:1px solid color-mix(in srgb,var(--app) 47%,#ffffff13);box-shadow:0 6px 28px #0003;isolation:isolate;overflow:hidden}
+.social-hub-unified .network-link:before{content:"";position:absolute;inset:-1px;z-index:-1;opacity:0;pointer-events:none;background:linear-gradient(130deg,transparent 35%,#ffffff14 50%,transparent 65%);transform:translateX(-90%);transition:transform .55s ease,opacity .25s ease}
+.social-hub-unified .network-link:hover:before,.social-hub-unified .network-link:focus-visible:before{opacity:1;transform:translateX(90%)}
+.social-hub-unified .network-link:hover{box-shadow:0 0 27px color-mix(in srgb,var(--app) 29%,transparent),0 10px 28px #0006;border-color:var(--app)}
+.social-hub-unified .network-link.is-primary{grid-column:1 / -1;background:linear-gradient(105deg,#10314b,#170e26 65%,#1f0e24);border-color:#2aabeea3}
+.social-hub-unified .network-icon{flex:0 0 52px;width:52px;height:52px;border-radius:16px;box-shadow:0 0 18px color-mix(in srgb,var(--app) 40%,transparent)}
+.social-hub-unified .network-icon img{width:31px;height:31px}
+.social-hub-unified .network-words{gap:6px;min-width:0}
+.social-hub-unified .network-words strong{font-size:16px;line-height:1.23}
+.social-hub-unified .network-words small{font-size:12px;color:#c2adc9;line-height:1.35}
+.social-name-row{display:flex;align-items:center;gap:9px;min-width:0;flex-wrap:wrap}
+.social-verified{display:inline-grid;place-items:center;flex:none;width:21px;height:21px;border-radius:50%;background:#278de6;box-shadow:0 0 12px #2aabee6b;color:white;font-size:14px;font-weight:900;line-height:1}
+.social-vip-star{display:inline-block;color:#ffd35a;text-shadow:0 0 16px #ffd86e8c;font-size:22px;line-height:1}
+.social-hub-unified .network-action{font-size:13px;min-width:64px;display:grid;place-items:center}
+.social-hub-unified .social-stars{--app:#d49b39}.social-hub-unified .social-stars .network-icon{background:#2aabee}
+.social-hub-unified .social-telegram{--app:#2aabee}.social-hub-unified .social-whatsapp{--app:#25d366}.social-hub-unified .social-tiktok{--app:#ff357f}.social-hub-unified .social-payments{--app:#25d366}
+.freefire{padding-top:65px}
+@media(max-width:720px){.social-hub-unified{grid-template-columns:1fr;gap:11px;padding:13px;border-radius:20px}.social-hub-unified .network-link.is-primary{grid-column:auto}.social-hub-unified .network-link{min-height:83px;padding:11px 12px;gap:11px;border-radius:15px}.social-hub-unified .network-icon{width:43px;height:43px;flex-basis:43px;border-radius:12px}.social-hub-unified .network-icon img{width:26px;height:26px}.social-hub-unified .network-words strong{font-size:14px}.social-hub-unified .network-words small{font-size:11px}.social-hub-unified .network-action{min-width:53px;font-size:12px;padding:8px 9px}.social-intro{margin-bottom:24px}}
+@media(prefers-reduced-motion:reduce){.social-hub-unified:before{animation:none}.social-hub-unified .network-link:before{transition:none}}
