@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0710">
+  <meta name="description" content="GenesiGirl — espacio de presentación para mayores de 18 años. Galería, novedades y enlaces oficiales.">
+  <meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+  <meta name="referrer" content="no-referrer">
+  <title>GenesiGirl · Exclusivo 18+</title>
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="config/content.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body class="is-locked">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <section id="ageGate" class="age-gate" role="dialog" aria-modal="true" aria-labelledby="ageTitle" aria-describedby="ageDescription">
+    <div class="age-glow" aria-hidden="true"></div>
+    <div class="age-card">
+      <div class="gate-logo" aria-label="GenesiGirl">G<span>✦</span></div>
+      <div class="age-emblem" aria-hidden="true">18<span>+</span></div>
+      <p class="eyebrow">BIENVENIDA A MI ESPACIO</p>
+      <h1 id="ageTitle">Solo para mayores de <span>18 años.</span></h1>
+      <p id="ageDescription" class="age-description">Este sitio está destinado exclusivamente a personas adultas. Confirma tu edad para continuar.</p>
+      <button id="ageAccept" class="button button-primary button-full" type="button">Sí, tengo 18 años o más <span aria-hidden="true">↗</span></button>
+      <button id="ageReject" class="age-reject" type="button">No soy mayor de edad</button>
+      <p class="gate-note">Al continuar, declaras ser mayor de edad. Esta confirmación no constituye una verificación oficial de identidad.</p>
+    </div>
+  </section>
+
+  <section id="deniedScreen" class="denied-screen" hidden aria-labelledby="deniedTitle">
+    <div class="age-card">
+      <div class="age-emblem" aria-hidden="true">18<span>+</span></div>
+      <h1 id="deniedTitle">Acceso restringido</h1>
+      <p>El contenido de este sitio está reservado para personas mayores de 18 años.</p>
+    </div>
+  </section>
+
+  <div id="siteShell" class="site-shell" inert aria-hidden="true">
+    <header class="header" id="inicio">
+      <div class="container header-inner">
+        <a class="brand" href="#inicio" aria-label="GenesiGirl, ir al inicio">
+          <span class="brand-symbol">G<span>✦</span></span>
+          <span class="brand-name">Genesi<span>Girl</span></span>
+          <span class="brand-flag" aria-label="Honduras">🇭🇳</span>
+        </a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="primaryNav">
+          <span></span><span></span><span></span>
+        </button>
+        <nav class="nav" id="primaryNav" aria-label="Navegación principal">
+          <a href="#inicio" class="nav-link">Inicio</a>
+          <a href="#galeria" class="nav-link">Galería</a>
+          <a href="#tienda" class="nav-link">Exclusivo</a>
+          <a href="#redes" class="nav-link">Mis redes</a>
+        </nav>
+        <a class="header-cta external-telegram" data-network="telegram" href="#redes" rel="noopener noreferrer" referrerpolicy="no-referrer">Mi Telegram <span aria-hidden="true">↗</span></a>
+      </div>
+    </header>
+
+    <main id="contenido">
+      <section class="hero container" aria-labelledby="heroTitle">
+        <div class="hero-copy">
+          <p class="overline"><span class="live-dot"></span> MI RINCÓN EN INTERNET · +18</p>
+          <h1 id="heroTitle">Holaaa, <em>mis amores.</em> <span class="kiss">💋</span></h1>
+          <p class="hero-intro">Soy <strong>GenesiGirl</strong> <span aria-label="Honduras">🇭🇳</span></p>
+          <p class="hero-description" id="heroDescription">Un poquito de misterio, un poquito de mí. Pasa, ponte cómodo y descubre mis rinconcitos favoritos.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#galeria">Ver mi galería <span aria-hidden="true">↗</span></a>
+            <a class="button button-secondary" href="#tienda">Contenido exclusivo <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="hero-tags" aria-label="Características del sitio"><span>✧ Solo +18</span><span>✧ Enlaces oficiales</span><span>✧ Desde Honduras 🇭🇳</span></div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-orbit orbit-one" aria-hidden="true"></div>
+          <div class="hero-orbit orbit-two" aria-hidden="true"></div>
+          <div class="hero-photo-wrap">
+            <img src="assets/images/portada-demo.svg" alt="Imagen ilustrativa de demostración. Espacio reservado para la foto principal." width="640" height="780" fetchpriority="high">
+            <span class="photo-watermark">VISTA DE DEMOSTRACIÓN</span>
+          </div>
+          <div class="hero-float float-top"><span class="float-sparkle">✦</span><span>Un toque de<br><strong>misterio</strong></span></div>
+          <div class="hero-float float-bottom"><span class="float-heart">♥</span><span>Bienvenido a<br><strong>mi mundo</strong></span></div>
+        </div>
+      </section>
+
+      <div class="ticker" aria-hidden="true"><div class="ticker-inner">GENESIGIRL <span>✦</span> SOLO PARA ADULTOS <span>✦</span> CONTENIDO EXCLUSIVO <span>✦</span> GENESIGIRL <span>✦</span> SOLO PARA ADULTOS <span>✦</span> CONTENIDO EXCLUSIVO <span>✦</span></div></div>
+
+      <section class="section gallery-section" id="galeria" aria-labelledby="galleryTitle">
+        <div class="container">
+          <div class="section-heading">
+            <div><p class="section-kicker">01 / UN POQUITO DE MÍ</p><h2 id="galleryTitle">Mi <em>galería.</em></h2><p>Una probadita de lo que quiero compartir contigo.</p></div>
+            <div class="section-decoration" aria-hidden="true">✦</div>
+          </div>
+          <div class="filters" role="group" aria-label="Filtrar galería">
+            <button class="filter active" type="button" data-filter="all" aria-pressed="true">Todo</button>
+            <button class="filter" type="button" data-filter="photo" aria-pressed="false">Fotos</button>
+            <button class="filter" type="button" data-filter="video" aria-pressed="false">Videos</button>
+          </div>
+          <div class="gallery-grid" id="galleryGrid" aria-live="polite"></div>
+          <p class="gallery-disclaimer">Las imágenes y el video incluidos en esta primera versión son materiales de demostración, no contenido real de GenesiGirl.</p>
+        </div>
+      </section>
+
+      <section class="section exclusive-section" id="tienda" aria-labelledby="storeTitle">
+        <div class="container">
+          <div class="section-heading section-heading-centered">
+            <p class="section-kicker">02 / SOLO PARA TI</p>
+            <h2 id="storeTitle">Mi lado <em>exclusivo.</em></h2>
+            <p>Descubre mis novedades. Las consultas y compras se hacen fuera de esta página, mediante enlaces oficiales.</p>
+          </div>
+          <div class="product-grid" id="productGrid"></div>
+          <p class="store-note">Esta página no procesa pagos ni solicita datos bancarios. Los productos visibles son ejemplos hasta cargar el catálogo real.</p>
+        </div>
+      </section>
+
+      <section class="section socials-section" id="redes" aria-labelledby="socialTitle">
+        <div class="container socials-layout">
+          <div><p class="section-kicker">03 / SIGAMOS EN CONTACTO</p><h2 id="socialTitle">Encuéntrame <em>aquí.</em></h2><p>Sígueme y descubre todo lo nuevo. Estos son los únicos enlaces que comparto desde esta página.</p><div class="social-ornament" aria-hidden="true">G✦</div></div>
+          <div class="social-links" id="socialLinks"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer"><div class="container footer-inner"><div class="brand brand-footer"><span class="brand-symbol">G<span>✦</span></span><span class="brand-name">Genesi<span>Girl</span></span></div><div class="footer-right"><p>© <span id="copyrightYear">2026</span> GenesiGirl · Todos los derechos reservados.</p><p>Contenido promocional para mayores de 18 años. No compartas material sin autorización.</p></div></div></footer>
+  </div>
+
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lightboxTitle"><div class="lightbox-backdrop" data-close="true"></div><div class="lightbox-content"><div class="lightbox-toolbar"><span id="lightboxTitle">Vista previa</span><button class="lightbox-close" id="lightboxClose" type="button" aria-label="Cerrar vista previa">✕</button></div><div class="lightbox-media" id="lightboxMedia"></div><p class="lightbox-caption" id="lightboxCaption"></p></div></div>
+</body>
+</html>

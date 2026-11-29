@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /
+# Esto solicita no indexar; NO constituye un control de acceso.

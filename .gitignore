@@ -1,0 +1,23 @@
+# Seguridad: no versionar datos privados ni secretos
+.env
+.env.*
+!.env.example
+private/
+privado/
+originals/
+originales/
+backups/
+secrets/
+*.pem
+*.key
+*.p12
+*.pfx
+*.p8
+*.sqlite
+*.db
+# No incluir contenido original de pago
+assets/images/originales/
+assets/images/private/
+assets/videos/originales/
+assets/videos/private/
+# El script de publicación utiliza una lista cerrada de archivos aprobados.

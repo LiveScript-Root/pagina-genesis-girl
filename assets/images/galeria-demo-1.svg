@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="900" viewBox="0 0 640 900" role="img" aria-label="Arte abstracto de demostración">
+    <defs>
+      <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#10091f"/><stop offset=".55" stop-color="#40145a"/><stop offset="1" stop-color="#100619"/></linearGradient>
+      <radialGradient id="glow"><stop stop-color="#b02dfa" stop-opacity=".85"/><stop offset="1" stop-color="#b02dfa" stop-opacity="0"/></radialGradient>
+      <linearGradient id="shape" x1="0" y1="0" x2="1" y2=".9"><stop stop-color="#b02dfa" stop-opacity=".8"/><stop offset=".5" stop-color="#40145a" stop-opacity=".32"/><stop offset="1" stop-color="#b02dfa" stop-opacity=".08"/></linearGradient>
+      <filter id="soft"><feGaussianBlur stdDeviation="19"/></filter>
+    </defs>
+    <rect width="640" height="900" fill="url(#bg)"/>
+    <circle cx="510" cy="165" r="155" fill="#b02dfa" opacity=".15" filter="url(#soft)"/>
+    <ellipse cx="130" cy="220" rx="220" ry="300" fill="url(#glow)" opacity=".75"/><path d="M-100 620 C150 420 310 350 700 180 L700 900 L-100 900Z" fill="url(#shape)"/><circle cx="480" cy="590" r="180" fill="none" stroke="#f2b2ff" stroke-opacity=".25" stroke-width="3"/>
+    <path d="M75 120 L565 120" stroke="#f9d5ff" stroke-opacity=".28"/>
+    <path d="M75 780 L565 780" stroke="#f9d5ff" stroke-opacity=".23"/>
+    <text x="76" y="95" fill="#f8daff" font-size="17" font-family="Arial,sans-serif" font-weight="bold" letter-spacing="4">GENESIGIRL · +18</text>
+    <text x="320" y="446" text-anchor="middle" fill="#fff5ff" font-size="42" font-family="Georgia,serif" font-style="italic" font-weight="bold">LUZ NEÓN</text>
+    <text x="320" y="480" text-anchor="middle" fill="#f3ccff" font-size="15" font-family="Arial,sans-serif" font-weight="bold" letter-spacing="4">FOTO DE EJEMPLO</text>
+    <text x="320" y="831" text-anchor="middle" fill="#eed1ff" font-size="15" font-family="Arial,sans-serif" font-weight="bold" letter-spacing="4">MATERIAL DE DEMOSTRACIÓN</text>
+    </svg>
