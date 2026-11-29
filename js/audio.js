@@ -19,7 +19,7 @@
 
   let ctx = null, gain = null, source = null, decoded = null, decoding = null;
   let enabled = false, pausedForVideo = false, failure = false;
-  const volume = Math.max(.005, Math.min(.18, Number(options.backgroundVolume) || .02));
+  const volume = Math.max(.001, Math.min(.18, Number(options.backgroundVolume) || .005));
   const partDownload = Promise.all(parts.map(async path => {
     const response = await fetch(path, {cache:"force-cache", credentials:"same-origin"});
     if (!response.ok) throw new Error("No se pudo cargar el audio: " + path);
