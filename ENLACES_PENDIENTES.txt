@@ -1,0 +1,12 @@
+GENESIGIRL — ENLACES PENDIENTES
+
+Abre config/content.js y escribe las direcciones HTTPS verificadas en cada campo url: ''.
+
+Grupo de WhatsApp:
+WhatsApp contacto:
+Telegram canal oficial:
+Telegram canales de respaldo:
+Telegram canal VIP por Stars:
+TikTok:
+
+No incluimos enlaces ficticios. Los botones se mostrarán con la etiqueta «Próximamente» hasta que se rellenen.

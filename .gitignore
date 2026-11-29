@@ -1,23 +1,13 @@
-# Seguridad: no versionar datos privados ni secretos
+# Fotos enviadas por el usuario: NO subirlas al repositorio por accidente.
+FOTOS PARA AGREGAR/
+# Secretos, respaldo y metadatos.
 .env
 .env.*
-!.env.example
-private/
-privado/
-originals/
-originales/
-backups/
-secrets/
-*.pem
 *.key
+*.pem
 *.p12
 *.pfx
-*.p8
-*.sqlite
-*.db
-# No incluir contenido original de pago
-assets/images/originales/
-assets/images/private/
-assets/videos/originales/
-assets/videos/private/
-# El script de publicación utiliza una lista cerrada de archivos aprobados.
+.DS_Store
+Thumbs.db
+*.zip
+*.bak

@@ -1,27 +1,20 @@
-/*
- * GENESIGIRL — CONFIGURACIÓN PÚBLICA
- * Este archivo se descarga en el navegador. No pongas aquí contraseñas,
- * direcciones privadas, tokens, claves API ni enlaces a archivos originales.
- * Solo enlaces y textos destinados a publicarse.
- */
+/* CONFIGURACIÓN PÚBLICA. Solo pegar enlaces oficiales HTTPS cuando se aprueben.
+   Dejar url: '' para mostrar el botón como "Próximamente" sin redirección.
+   No guardar claves, IP privadas, números de documento ni fotografías originales. */
 window.GENESIS_CONTENT = Object.freeze({
-  site: {
-    intro: 'Un poquito de misterio, un poquito de mí. Pasa, ponte cómodo y descubre mis rinconcitos favoritos.'
-  },
+  site: {intro: 'Un poquito de misterio, un poquito de mí. Pasa, ponte cómodo y descubre mis rinconcitos favoritos.'},
   socials: [
-    { id: 'telegram', name: 'Telegram', subtitle: 'Mi canal oficial', url: 'https://t.me/GenesiGirlHN', icon: '✈', featured: true },
-    { id: 'whatsapp', name: 'WhatsApp', subtitle: 'Escríbeme aquí', url: '', icon: '✆' },
-    { id: 'tiktok', name: 'TikTok', subtitle: 'Sígueme en TikTok', url: '', icon: '♪' }
+    { id: 'telegram-oficial', name: 'Canal oficial', subtitle: 'Telegram · Canal principal', url: '', platform: 'telegram', icon: 'telegram', featured: true },
+    { id: 'telegram-respaldos', name: 'Canales de respaldo', subtitle: 'Telegram · Canales alternativos', url: '', platform: 'telegram', icon: 'telegram' },
+    { id: 'telegram-stars', name: 'Canal VIP por Stars', subtitle: 'Telegram · Acceso VIP', url: '', platform: 'stars', icon: 'telegram' },
+    { id: 'whatsapp-grupo', name: 'Grupo de WhatsApp', subtitle: 'Únete al grupo', url: '', platform: 'whatsapp', icon: 'whatsapp' },
+    { id: 'whatsapp-contacto', name: 'WhatsApp', subtitle: 'Contacto directo', url: '', platform: 'whatsapp', icon: 'whatsapp' },
+    { id: 'tiktok', name: 'TikTok', subtitle: 'Sígueme en TikTok', url: '', platform: 'tiktok', icon: 'tiktok' }
   ],
   gallery: [
-    { type: 'photo', title: 'Luces de neón', src: 'assets/images/galeria-demo-1.svg', alt: 'Diseño abstracto morado de demostración.', label: 'FOTO · DEMO' },
-    { type: 'photo', title: 'Un toque de misterio', src: 'assets/images/galeria-demo-2.svg', alt: 'Diseño abstracto rojo y morado de demostración.', label: 'FOTO · DEMO' },
-    { type: 'photo', title: 'Mi vibra', src: 'assets/images/galeria-demo-3.svg', alt: 'Diseño abstracto naranja y morado de demostración.', label: 'FOTO · DEMO' },
-    { type: 'video', title: 'Un adelanto', src: 'assets/videos/video-demo.mp4', poster: 'assets/images/video-demo-poster.svg', alt: 'Video abstracto de demostración.', label: 'VIDEO · DEMO' }
-  ],
-  products: [
-    { title: 'Contenido exclusivo', description: 'Conoce dónde encontrar mis publicaciones especiales.', tag: 'EJEMPLO', image: 'assets/images/galeria-demo-2.svg', price: '', url: 'https://t.me/GenesiGirlHN', action: 'Ver mi canal' },
-    { title: 'Nuevas publicaciones', description: 'Entérate de mis próximas novedades.', tag: 'EJEMPLO', image: 'assets/images/galeria-demo-3.svg', price: '', url: 'https://t.me/GenesiGirlHN', action: 'Descubrir más' },
-    { title: 'Mis favoritos', description: 'Un rincón para reunir mis enlaces especiales.', tag: 'PRÓXIMAMENTE', image: 'assets/images/galeria-demo-1.svg', price: '', url: '', action: 'Próximamente' }
+    { type: 'photo', title: 'Luces de neón', src: 'assets/images/luz-neon.webp', alt: 'Fotografía de la galería Luces de neón', label: 'FOTO' },
+    { type: 'photo', title: 'Un toque de misterio', src: 'assets/images/misterio.webp', alt: 'Fotografía de la galería Misterio', label: 'FOTO' },
+    { type: 'photo', title: 'Mi vibra', src: 'assets/images/mi-vibra.webp', alt: 'Fotografía de la galería Mi vibra', label: 'FOTO' },
+    { type: 'video', title: 'Un adelanto', src: 'assets/videos/adelanto.mp4', poster: 'assets/images/adelanto-portada.webp', alt: 'Vista previa del video Un adelanto', label: 'VIDEO' }
   ]
 });

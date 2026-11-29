@@ -1,69 +1,40 @@
-# GenesiGirl · Primera versión de prueba (V1)
+# GenesiGirl — Versión 4
 
-Página estática de presentación 18+ con galería, video de demostración, catálogo promocional y enlaces a redes. Diseño negro + morado neón + rojo + naranja.
+Sitio estático de presentación para mayores de 18 años. Colores negro, morado neón, rojo y naranja. Contiene el acceso 18+, portada con dos retratos en transición, galería, video y redes sociales.
 
-## Poner la carpeta en el Escritorio (Windows)
+## Uso local
 
-1. Descargar `GenesiGirl_Proyecto_V1.zip`.
-2. Clic derecho > **Extraer todo**.
-3. Mover la carpeta resultante `pagina-genesis-girl` al **Escritorio de Windows** (el Escritorio puede estar sincronizado con OneDrive).
-4. Abrir `Escritorio\pagina-genesis-girl\index.html` con Microsoft Edge o Chrome.
-5. Hacer clic en `Sí, tengo 18 años o más` y probar galería, filtros, video, tienda y enlaces.
+Abrir `index.html` en un navegador actualizado o servir la carpeta mediante un servidor HTTP local.
 
-**Importante:** no hace falta instalar Node.js, Python ni plugins para esta prueba.
+## Cómo poner los enlaces
 
-## Estructura
+Editar **`config/content.js`**. En cada entrada de `socials`, sustituir el texto de `url: ''` por un enlace HTTPS oficial, por ejemplo `url: 'https://...'`. Los enlaces en blanco aparecen con la etiqueta «Próximamente» y NO dirigen a ninguna parte. No se han inventado direcciones.
 
-```text
-pagina-genesis-girl/
-├── index.html                    Pantalla 18+ y secciones
-├── css/styles.css                Tema visual adaptable
-├── js/main.js                    Interacciones y galería
-├── config/content.js             CONTENIDO PÚBLICO EDITABLE
-├── assets/
-│   ├── images/                   Imágenes de DEMOSTRACIÓN
-│   ├── videos/video-demo.mp4     Video de DEMOSTRACIÓN
-│   └── icons/favicon.svg        Icono propio
-├── _headers                      Reglas a aplicar en alojamiento compatible
-├── robots.txt                    Solicitud de no indexación
-└── README.md                     Estas instrucciones
-```
+Enlaces pendientes: **Canal oficial de Telegram, Canales de respaldo, Canal VIP por Stars, Grupo de WhatsApp, WhatsApp contacto y TikTok**.
 
-## Cambiar enlaces, textos, galería y catálogo
+Los iconos de WhatsApp, Telegram y TikTok son archivos SVG locales de **Font Awesome Free 6.7.2** (Fonticons, Inc.; **CC BY 4.0**, https://fontawesome.com/license/free). Las marcas pertenecen a sus titulares. El icono de estrellas es un SVG sencillo diseñado para este proyecto.
 
-Editar `config/content.js` con VS Code o un editor de texto. Los enlaces sociales tienen un campo `url`:
+## Fotos y video
 
-- URL HTTPS correcta → aparece un botón funcional.
-- URL vacía → el botón se oculta.
-- En esta primera versión está configurado el Telegram público `https://t.me/GenesiGirlHN`. Los demás quedan vacíos, para evitar publicar datos incorrectos.
+Se han conectado las **6 imágenes y el video** enviados por el propietario. Las dos imágenes de **TU FOTO** se alternan en la portada. Las copias visibles se han optimizado a WebP y convertido para eliminar metadatos EXIF. El video se ha vuelto a codificar sin los metadatos originales. En este paquete **no se incluyen** las fotografías originales ni sus nombres de archivo, solo copias para presentación.
 
-En la galería, `type` acepta `photo` o `video`; `src` debe apuntar a un archivo público dentro de `assets/`; para videos también se puede especificar `poster`. Los formatos de video recomendados son MP4 (H.264) o WebM.
+Rutas principales:
+- `assets/images/acceso-18.webp`
+- `assets/images/portada-principal.webp` / `portada-alternativa.webp`
+- `assets/images/luz-neon.webp` / `misterio.webp` / `mi-vibra.webp`
+- `assets/images/adelanto-portada.webp`
+- `assets/videos/adelanto.mp4`
 
-**Nunca guardar ni vincular archivos originales privados en la carpeta pública**. Si agregas un archivo a `assets`, los visitantes podrán pedir su URL cuando la web esté publicada. Los marcadores de agua en las fotos de ejemplo no son un mecanismo de prevención absoluta de copia. Los visitantes pueden hacer capturas.
+**ADVERTENCIA:** un archivo servido públicamente puede guardarse o capturarse. La pantalla 18+ solo requiere una declaración del visitante y no constituye verificación legal de edad ni protección de los archivos. No publiques originales privados ni contenido que deba mantenerse inaccesible al público. Este proyecto no tiene una solución privada de almacenamiento o pagos.
 
-## Seguridad incluida y límites
+## Publicación
 
-- Ventana de confirmación 18+ que recuerda la sesión mediante `sessionStorage`. **No constituye verificación legal de edad ni protege los archivos a nivel servidor.**
-- Sin registro, formularios, contraseñas, cookies analíticas, procesador de pagos ni chat.
-- Enlaces externos HTTPS con `noopener`, `noreferrer` y política que evita pasar URL de referencia.
-- Sin librerías de terceros ni fuentes remotas.
-- `textContent` para insertar contenido del archivo de configuración sin interpretar HTML.
-- `_headers` preparado para hosts compatibles (CSP, anti-iframe, no-sniff, referrer, etc.). **Estas cabeceras no se activan por abrir la web desde el Escritorio**, y deben verificarse después del despliegue.
-- `robots.txt` y noindex solicitan no aparecer en buscadores; **NO vuelven privados los archivos**.
+El repositorio GitHub no se actualizó automáticamente con tus fotografías. Antes de publicar cualquier archivo, verifica las reglas del proveedor sobre contenido adulto, la legislación aplicable y que tengas los derechos y consentimientos necesarios. Si deseas compartir únicamente el código, elimina los archivos de `assets/images/` y `assets/videos/` antes de subirlo.
 
-**No existe forma de mostrar una foto o un video en el navegador e impedir al 100% que el visitante lo guarde o capture.** Tampoco es posible ocultar el HTML/CSS/JS que el navegador recibe. La IP del alojamiento y la información técnica de la conexión son visibles según la infraestructura de despliegue. El objetivo es no exponer tu IP residencial ni secretos, y mantener originales privados fuera del sitio.
+Los headers `_headers` están preparados para hosts compatibles como Cloudflare Pages, pero no se aplican a archivos abiertos localmente. El contenido público aún puede inspeccionarse desde el navegador. Revisa el comportamiento del host una vez publicado.
 
-### Antes de subir la página a Internet
+## Free Fire MAX
 
-1. Sustituir las imágenes y videos de demo por **versiones promocionales, autorizadas, reducidas y con marca de agua**, sin información EXIF sensible (especialmente GPS).
-2. **No subir ningún original** ni archivos privados al alojamiento público.
-3. Elegir hosting con HTTPS, dominio y protección de IP del origen, y activar las cabeceras de seguridad.
-4. Verificar que el hosting aplique `_headers`, porque no todos lo hacen.
-5. Si la jurisdicción exige verificación real de edad, implementar un proveedor verificado y bloqueo **del lado del servidor** antes de publicar contenido restringido. La pregunta “¿tienes 18?” no basta.
-6. Confirmar derechos, permisos y edad de todas las personas retratadas, y requisitos aplicables al contenido, las ventas y el alojamiento.
-7. Revisar políticas de los servicios externos usados para compra y promoción de contenido adulto.
-8. Probar con el navegador las rutas públicas y escanear los metadatos de las imágenes antes de subirlas.
+Tarjeta pequeña insertada entre galería y redes. Incluye captura del perfil enviada por el propietario, UID `14435480254`, nivel 19, y botón para copiar el UID. No contiene emojis ni nombres inventados, tampoco redirecciones no configuradas. Foto del perfil web: `assets/images/free-fire-perfil.webp` (metadatos eliminados).
 
-## Estado de esta entrega
-
-Es una primera versión para validar **diseño y navegación**; no es una plataforma final certificada en seguridad ni un sistema de almacenamiento privado. No se ha publicado en Internet ni se han modificado discos del usuario.
+**Estado público de GitHub:** el repositorio `LiveScript-Root/pagina-genesis-girl` es público. Todos los medios de la rama publicada son descargables; el aviso 18+ no es una protección efectiva para las imágenes del repositorio.
