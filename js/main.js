@@ -47,28 +47,12 @@
     const wrapper=element('div','network-entry'+(id==='telegram-oficial'?' is-primary':'')+(id==='pagos'?' is-payments':''));
     const card=element(expandable||!href?'button':'a','network-link social-'+platform+(href||expandable?'':' pending')+(id==='telegram-oficial'?' is-primary':'')+(expandable?' has-options':''));
     if(!expandable&&href){
+      // El enlace HTTPS de suscripcion lleva sus propios metadatos de cobro.
+      // NO reemplazarlo con tg://join: dejar que Telegram gestione el enlace exacto.
       card.href=href;
       card.target=id==='telegram-stars'?'_self':'_blank';
       card.rel='noopener noreferrer external';
       card.referrerPolicy='no-referrer';
-      // Telegram Stars: lanzar directamente la app usando el enlace oficial tg://join.
-      // Si la app no se abre, conservar el enlace web original como alternativa.
-      if(id==='telegram-stars'){
-        card.addEventListener('click',event=>{
-          const invite=/^https:\/\/t\.me\/\+([A-Za-z0-9_-]+)$/.exec(href);
-          if(!invite)return;
-          event.preventDefault();
-          let handedOff=false;
-          const onVisibility=()=>{if(document.hidden)handedOff=true;};
-          document.addEventListener('visibilitychange',onVisibility);
-          try{window.location.href='tg://join?invite='+invite[1];}
-          catch{window.location.href=href;document.removeEventListener('visibilitychange',onVisibility);return;}
-          window.setTimeout(()=>{
-            document.removeEventListener('visibilitychange',onVisibility);
-            if(!handedOff&&!document.hidden)window.location.href=href;
-          },1800);
-        });
-      }
     }
     else{card.type='button';if(!expandable)card.addEventListener('click',()=>showNotice('El enlace de '+social.name+' aún no está disponible.'));}
     const icon=element('span','network-icon');
