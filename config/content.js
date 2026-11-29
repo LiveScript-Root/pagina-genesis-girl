@@ -11,9 +11,8 @@ window.GENESIS_CONTENT = {
     {id:'telegram-oficial', name:'Canal oficial', subtitle:'Telegram · Ven a mi canal principal', url:'', platform:'telegram', icon:'telegram', featured:true},
     {id:'telegram-respaldos', name:'Canales de respaldo', subtitle:'Telegram · No me pierdas la pista', url:'', platform:'telegram', icon:'telegram'},
     {id:'telegram-stars', name:'Canal VIP por Stars', subtitle:'Telegram · Acceso VIP', url:'', platform:'stars', icon:'telegram'},
-    {id:'whatsapp-grupo', name:'Grupo de WhatsApp', subtitle:'WhatsApp · Únete al grupo', url:'', platform:'whatsapp', icon:'whatsapp'},
     {id:'whatsapp-contacto', name:'WhatsApp personal', subtitle:'WhatsApp · Escríbeme', url:'https://wa.me/qr/REDJXRLDGAYMJ1?s=r', platform:'whatsapp', icon:'whatsapp'},
     {id:'tiktok', name:'TikTok', subtitle:'TikTok · Sígueme aquí', url:'', platform:'tiktok', icon:'tiktok'},
-    {id:'pagos', name:'Contenido exclusivo y pagos', subtitle:'Desbloquea mi contenido', url:'', platform:'payments', icon:'stars'}
+    {id:'pagos', name:'Contenido exclusivo y pagos', subtitle:'Desbloquea mi contenido', url:'', platform:'payments', icon:'unlock'}
   ]
 };
