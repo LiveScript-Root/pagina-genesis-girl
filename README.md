@@ -19,3 +19,11 @@ Abrir `index.html` en Chrome/Edge. La pantalla 18+ no sustituye verificación le
 ## Publicación
 
 Todavía **NO** subir esta versión a GitHub. Antes de publicar en un repositorio público, revisar cuidadosamente todo el contenido de GALERIA y VIDEO PERFIL. Los visitantes podrán acceder a los archivos multimedia incluidos en una web pública. Las opciones visibles para descargar están desactivadas, no existe protección absoluta contra capturas o extracción de archivos. Si alguna foto o video es privado, mantenerlo fuera del despliegue.
+
+
+## Portadas de video 4K (V7)
+Las seis portadas .webp miden 2160 x 3840 píxeles. Son fotogramas reales de videos originales 720 x 1280 mejorados y ampliados; el escalado no recupera detalles que la fuente no tenía. Las miniaturas están en assets/images/video-posters/ y enlazadas desde config/gallery-data.js.
+
+### WhatsApp personal
+
+El enlace `https://wa.me/qr/REDJXRLDGAYMJ1?s=r` se utiliza **solamente** para el contacto personal y para el botón de enviar captura de diamantes. No es un grupo ni canal. El visitante deberá adjuntar la captura manualmente.

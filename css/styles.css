@@ -28,8 +28,7 @@ body:before{content:'';position:fixed;inset:-20%;z-index:-1;pointer-events:none;
 @media(max-width:520px){.container{width:calc(100% - 30px)}.age-card{padding:29px 22px 25px}.gate-profile{height:98px;width:98px}.age-card h1{font-size:32px}.age-card p:not(.eyebrow){font-size:12px}.header-inner{height:65px}.brand{font-size:21px}.header-link{font-size:11px}.hero{padding-top:50px;padding-bottom:38px}.hero h1{font-size:clamp(48px,11.3vw,62px)}.hero-kicker{font-size:9px}.hero-id{font-size:17px}.hero-description{font-size:15px}.hero-small-note{font-size:12px}.hero-media{min-height:355px}.hero-frame{height:355px;width:min(80%,285px)}.hero-video-placeholder strong{font-size:16px}.section{padding:66px 0}.social-intro h2{font-size:clamp(36px,10vw,48px)}.social-intro p{font-size:13px}.social-grid{grid-template-columns:1fr}.social-card,.social-card.featured{grid-column:auto;min-height:91px;padding:13px 14px;border-radius:17px;gap:12px}.social-icon{flex-basis:46px;height:46px;border-radius:13px}.social-icon img{width:25px;height:25px}.social-words strong{font-size:15px}.social-words small{font-size:11px}.social-status{font-size:9px;padding:5px}.ticker-part{gap:15px;padding-right:15px;font-size:10px}.ticker-track{min-height:55px}.gallery-head h2{font-size:43px}.gallery-head p{font-size:13px}.gallery-grid{gap:10px}.gallery-card{border-radius:14px}.gallery-action{height:40px;font-size:12px}.filters{margin:20px 0}.filter{padding:9px 20px}.freefire-card{padding:22px 17px;gap:20px;border-radius:19px}.freefire h2{font-size:40px}.freefire-invite{font-size:14px}.freefire-portrait{min-height:390px}.freefire h3{font-size:18px}.uid-panel button{margin-left:0}.footer-inner{flex-direction:column;align-items:flex-start}.lightbox{padding:10px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.appear{opacity:1!important;transform:none!important}}
 
-
-/* GenesiGirl V6 · Hub social, miniaturas de videos y Free Fire adaptable */
+/* V6: Social hub premium, compact Free Fire, realistic video posters */
 html,body{max-width:100%;overflow-x:clip}a,button{touch-action:manipulation}
 .socials{position:relative;isolation:isolate;background:radial-gradient(circle at 25% 0%,#57216b2e,transparent 45%),radial-gradient(circle at 95% 75%,#6b113b2a,transparent 45%),#0d0713}
 .socials:before{content:'';position:absolute;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(110deg,transparent 0%,#a72be907 40%,transparent 70%)}
@@ -75,3 +74,7 @@ html,body{max-width:100%;overflow-x:clip}a,button{touch-action:manipulation}
 }
 @media(prefers-reduced-motion:reduce){.network-panel:hover,.network-link:not(.pending):hover{transform:none}}
 
+/* V7: fijar escala de la pagina en moviles, sin alterar el desplazamiento vertical. */
+html,body{width:100%;max-width:100%;overflow-x:hidden;overscroll-behavior-x:none;touch-action:pan-y;}
+img,video{max-width:100%;}
+.gallery-video-card .gallery-video-poster{image-rendering:auto;}
