@@ -1,0 +1,8 @@
+COLOCA AQUI EL VIDEO QUE REEMPLAZARA LA FOTO DE LA PORTADA.
+
+Recomendado: 1 video MP4 (H.264), vertical 9:16, de 10 a 30 segundos, sin audio obligatorio.
+Puedes dejar su nombre original.
+Se reproducira en bucle, silenciado y sin controles en la portada.
+
+Despues ejecuta ACTUALIZAR_GALERIA.ps1 o envia de nuevo todo el ZIP para que lo conecte.
+No se publica en GitHub ni en Internet hasta que lo apruebes expresamente.

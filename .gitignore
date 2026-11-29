@@ -1,13 +1,12 @@
-# Fotos enviadas por el usuario: NO subirlas al repositorio por accidente.
-FOTOS PARA AGREGAR/
-# Secretos, respaldo y metadatos.
+# Copias privadas y credenciales
 .env
 .env.*
-*.key
 *.pem
+*.key
 *.p12
 *.pfx
 .DS_Store
 Thumbs.db
 *.zip
-*.bak
+__pycache__/
+# Antes de publicar revisar GALERIA/ y VIDEO PERFIL/; no subir medios privados.

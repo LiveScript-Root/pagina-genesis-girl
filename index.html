@@ -2,106 +2,89 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0a0610">
-  <meta name="description" content="GenesiGirl — mi espacio, mi galería y mis enlaces oficiales.">
-  <meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b0611">
+  <meta name="description" content="GenesiGirl: mi espacio para mayores de 18 años. Redes sociales, galería y Free Fire.">
+  <meta name="robots" content="noindex,nofollow,noarchive,noimageindex">
   <meta name="referrer" content="no-referrer">
-  <title>GenesiGirl · Bienvenidos a mi espacio</title>
+  <title>GenesiGirl 💋 · Bienvenidos a mi espacio</title>
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/styles.css">
   <script src="config/content.js" defer></script>
+  <script src="config/gallery-data.js" defer></script>
   <script src="js/main.js" defer></script>
 </head>
 <body class="is-locked">
-  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <a href="#principal" class="skip-link">Ir al contenido</a>
   <section id="ageGate" class="age-gate" role="dialog" aria-modal="true" aria-labelledby="ageTitle" aria-describedby="ageDescription">
     <div class="age-glow" aria-hidden="true"></div>
     <div class="age-card">
       <div class="gate-logo">Genesis<span>Girl</span></div>
-      <div class="gate-profile">
-        <img src="assets/images/acceso-18.webp" alt="Retrato de GenesiGirl" width="132" height="132">
-      </div>
+      <div class="gate-profile"><img src="assets/images/acceso-18.webp" alt="GenesiGirl" width="128" height="128"></div>
       <p class="eyebrow">BIENVENIDOS A MI ESPACIO</p>
-      <h1 id="ageTitle">Solo para mayores de <span>18 años.</span></h1>
-      <p id="ageDescription" class="age-description">Este sitio está destinado exclusivamente a personas adultas. Confirma tu edad para continuar.</p>
-      <button id="ageAccept" class="button button-primary button-full" type="button">Sí, tengo 18 años o más <span aria-hidden="true">↗</span></button>
+      <h1 id="ageTitle">Solo para mayores de <em>18 años.</em></h1>
+      <p id="ageDescription">Este es un espacio para adultos. Confirma que tienes al menos 18 años para continuar.</p>
+      <button id="ageAccept" class="btn btn-primary btn-wide" type="button">Sí, tengo 18 años o más <span aria-hidden="true">↗</span></button>
       <button id="ageReject" class="age-reject" type="button">No soy mayor de edad</button>
-      <p class="gate-note">Al continuar, declaras ser mayor de edad. Esta confirmación no constituye una verificación oficial de identidad.</p>
+      <p class="gate-note">Esta confirmación no equivale a una verificación oficial de edad.</p>
     </div>
   </section>
-  <section id="deniedScreen" class="denied-screen" hidden aria-labelledby="deniedTitle"><div class="age-card"><div class="gate-logo">Genesis<span>Girl</span></div><h1 id="deniedTitle">Acceso restringido</h1><p>Este espacio está reservado para mayores de 18 años.</p></div></section>
+  <section id="deniedScreen" class="denied-screen" hidden aria-labelledby="deniedTitle"><div class="age-card"><h1 id="deniedTitle">Acceso restringido</h1><p>Este sitio está reservado para mayores de 18 años.</p></div></section>
   <div id="siteShell" class="site-shell" inert aria-hidden="true">
-    <header class="header" id="inicio">
-      <div class="container header-inner">
-        <a class="brand" href="#inicio" aria-label="GenesiGirl, volver al inicio"><span class="brand-name">Genesi<span>Girl</span></span><span class="brand-flag" aria-label="Honduras">🇭🇳</span></a>
-        <a class="header-cta" href="#redes">Mis redes <span aria-hidden="true">↗</span></a>
-      </div>
-    </header>
-    <main id="contenido">
+    <header class="header"><div class="container header-inner"><a class="brand" href="#principal">Genesi<span>Girl</span> <span aria-label="Honduras">🇭🇳</span></a><a class="header-link" href="#redes">Sígueme <span aria-hidden="true">↗</span></a></div></header>
+    <main id="principal">
       <section class="hero container" aria-labelledby="heroTitle">
-        <div class="hero-copy reveal">
-          <h1 id="heroTitle">Holaaa, <em>mis amores.</em> <span class="kiss">💋</span></h1>
-          <p class="hero-intro">Soy <strong>GenesiGirl</strong> <span aria-label="Honduras">🇭🇳</span></p>
+        <div class="hero-text appear">
+          <p class="hero-kicker">BIENVENIDO A MI MUNDO 💋</p>
+          <h1 id="heroTitle">Holaaa, <em>mis amores.</em></h1>
+          <p class="hero-id">Soy <strong>GenesiGirl</strong> 🇭🇳</p>
           <p class="hero-description" id="heroDescription"></p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="#galeria">Ver mi galería <span aria-hidden="true">↗</span></a>
-            <a class="button button-secondary" href="#redes">Contenido exclusivo <span aria-hidden="true">↗</span></a>
+          <div class="hero-small-note">Quédate cerquita... aquí te cuento dónde encontrarme. 😏</div>
+        </div>
+        <div class="hero-media appear" id="heroMedia">
+          <div class="hero-aura" aria-hidden="true"></div>
+          <div class="hero-frame" id="heroVideoFrame">
+            <video id="heroVideo" class="hero-video" autoplay muted loop playsinline preload="metadata" disablepictureinpicture controlslist="nodownload noremoteplayback" aria-label="Video de presentación de GenesiGirl" hidden></video>
+            <div class="hero-video-placeholder" id="heroVideoPlaceholder"><span class="hero-play" aria-hidden="true">▶</span><strong>Aquí irá mi video</strong><small>Agrega el video en la carpeta VIDEO PERFIL</small></div>
           </div>
         </div>
-        <div class="hero-visual reveal">
-          <div class="hero-orbit orbit-one" aria-hidden="true"></div>
-          <div class="hero-orbit orbit-two" aria-hidden="true"></div>
-          <div class="hero-photo-wrap"><img class="hero-photo hero-photo-primary" src="assets/images/portada-principal.webp" alt="GenesiGirl en la fotografía principal" width="640" height="780" fetchpriority="high"><img class="hero-photo hero-photo-secondary" src="assets/images/portada-alternativa.webp" alt="" width="640" height="780" aria-hidden="true" loading="lazy"></div>
-        </div>
       </section>
-      <div class="ticker" aria-label="GenesiGirl, solo para adultos, contenido exclusivo">
-        <div class="ticker-track" aria-hidden="true">
-          <div class="ticker-part">GENESIGIRL <span>✦</span> SOLO PARA ADULTOS <span>✦</span> CONTENIDO EXCLUSIVO <span>✦</span></div>
-          <div class="ticker-part">GENESIGIRL <span>✦</span> SOLO PARA ADULTOS <span>✦</span> CONTENIDO EXCLUSIVO <span>✦</span></div>
-          <div class="ticker-part">GENESIGIRL <span>✦</span> SOLO PARA ADULTOS <span>✦</span> CONTENIDO EXCLUSIVO <span>✦</span></div>
-          <div class="ticker-part">GENESIGIRL <span>✦</span> SOLO PARA ADULTOS <span>✦</span> CONTENIDO EXCLUSIVO <span>✦</span></div>
-        </div>
-      </div>
-      <section class="section gallery-section" id="galeria" aria-labelledby="galleryTitle">
+      <section class="socials section" id="redes" aria-labelledby="socialTitle">
         <div class="container">
-          <div class="section-heading reveal"><div><h2 id="galleryTitle">Mi <em>galería.</em></h2><p>Una probadita de lo que quiero compartir contigo.</p></div></div>
-          <div class="filters" role="group" aria-label="Filtrar galería">
-            <button class="filter active" type="button" data-filter="all" aria-pressed="true">Todo</button>
-            <button class="filter" type="button" data-filter="photo" aria-pressed="false">Fotos</button>
-            <button class="filter" type="button" data-filter="video" aria-pressed="false">Videos</button>
+          <div class="social-intro appear"><span class="social-hint">💜 NO TE PIERDAS NADA</span><h2 id="socialTitle">Sígueme más <em>de cerquita.</em> 💋</h2><p>Mis redes, mis canales y mis rinconcitos privados. Escoge por dónde quieres venir a verme. 😘</p></div>
+          <div class="social-grid" id="socialLinks"></div>
+          <p class="social-footer-note">Los botones sin enlace aparecerán como «Próximamente» hasta que agreguemos las direcciones oficiales.</p>
+        </div>
+      </section>
+      <div class="ticker" aria-label="GenesiGirl, solo para adultos, contenido exclusivo"><div class="ticker-track" aria-hidden="true">
+        <div class="ticker-part">GENESIGIRL <span>✦</span> SOLO PARA ADULTOS <span>✦</span> CONTENIDO EXCLUSIVO <span>✦</span></div>
+        <div class="ticker-part">GENESIGIRL <span>✦</span> SOLO PARA ADULTOS <span>✦</span> CONTENIDO EXCLUSIVO <span>✦</span></div>
+        <div class="ticker-part">GENESIGIRL <span>✦</span> SOLO PARA ADULTOS <span>✦</span> CONTENIDO EXCLUSIVO <span>✦</span></div>
+        <div class="ticker-part">GENESIGIRL <span>✦</span> SOLO PARA ADULTOS <span>✦</span> CONTENIDO EXCLUSIVO <span>✦</span></div>
+      </div></div>
+      <section class="gallery section" id="galeria" aria-labelledby="galleryTitle"><div class="container"><div class="gallery-head appear"><h2 id="galleryTitle">Mi <em>galería.</em></h2><p>Una probadita de lo que quiero compartir contigo. 💕</p></div>
+        <div class="filters" role="group" aria-label="Filtrar contenido de galería"><button class="filter is-active" type="button" data-filter="all" aria-pressed="true">Todo</button><button class="filter" type="button" data-filter="photo" aria-pressed="false">Fotos</button><button class="filter" type="button" data-filter="video" aria-pressed="false">Videos</button></div>
+        <div class="gallery-grid" id="galleryGrid"></div>
+      </div></section>
+      <section class="freefire section" id="freefire" aria-labelledby="freefireTitle"><div class="container"><div class="freefire-card appear">
+        <div class="freefire-copycol"><span class="freefire-kicker">💎 MI RINCONCITO GAMER</span><h2 id="freefireTitle">¿Jugamos <em>Free Fire?</em></h2><p class="freefire-invite">Agrégame para jugar juntitos... pero te aviso que soy bien manca, así que me vas a tener que cuidar, jajaja. 🤭💕</p>
+          <div class="uid-panel"><span>Mi ID de jugador</span><strong id="freefireUID">14435480254</strong><button id="copyFreefireUID" type="button" data-copy-uid="14435480254">Copiar ID <span aria-hidden="true">⧉</span></button></div>
+          <h3>¿Me quieres consentir con diamantitos? 💎</h3><p class="freefire-caption">Entra a la página oficial de Garena y sigue estos pasos:</p>
+          <div class="diamond-steps">
+            <div><span class="step-icon" aria-hidden="true">↗</span><p>Abre la página desde <strong>Enviar diamantes</strong>.</p></div>
+            <div><span class="step-icon" aria-hidden="true">⌕</span><p>Busca <strong>Ingresar</strong> y después <strong>ID de jugador</strong>.</p></div>
+            <div><span class="step-icon" aria-hidden="true">♡</span><p>Escribe mi ID: <strong>14435480254</strong> y verifica mi cuenta.</p></div>
+            <div><span class="step-icon" aria-hidden="true">💎</span><p>Selecciona la cantidad de diamantes.</p></div>
+            <div><span class="step-icon" aria-hidden="true">✓</span><p>Realiza el pago directamente en Garena.</p></div>
           </div>
-          <div class="gallery-grid" id="galleryGrid" aria-live="polite"></div>
+          <a class="btn btn-diamond" href="https://pagostore.garena.com/" target="_blank" rel="noopener noreferrer external" referrerpolicy="no-referrer">💎 Enviar diamantes <span aria-hidden="true">↗</span></a>
+          <p class="garena-note">El pago se realiza fuera de GenesiGirl, en el sitio de Garena. Comprueba el ID antes de pagar.</p>
         </div>
-      </section>
-      <section class="freefire-section" id="freefire" aria-labelledby="freefireTitle">
-        <div class="container">
-          <div class="freefire-card reveal">
-            <div class="freefire-info">
-              <div class="freefire-label">FREE FIRE MAX</div>
-              <h2 id="freefireTitle">Nos vemos <em>en Free Fire.</em></h2>
-              <p>¿Jugamos una partida? Aquí tienes mi perfil.</p>
-              <div class="freefire-meta"><span class="freefire-uid">UID <strong id="freefireUID">14435480254</strong></span><span class="freefire-level">Nivel 19</span></div>
-              <button class="freefire-copy" id="copyFreefireUID" type="button" data-copy-uid="14435480254" aria-label="Copiar mi UID de Free Fire">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
-                <span id="freefireCopyLabel">Copiar mi UID</span>
-              </button>
-            </div>
-            <div class="freefire-visual">
-              <img src="assets/images/free-fire-perfil.webp" width="602" height="226" alt="Perfil de Genesi en Free Fire MAX, UID 14435480254, nivel 19" loading="lazy" decoding="async">
-            </div>
-          </div>
-        </div>
-      </section>
-      <section class="section socials-section" id="redes" aria-labelledby="socialTitle">
-        <div class="container socials-layout">
-          <div class="reveal"><h2 id="socialTitle">Encuéntrame <em>aquí.</em></h2><p>Sígueme y descubre todo lo nuevo. Estos son mis enlaces oficiales.</p></div>
-          <div class="social-links" id="socialLinks"></div>
-        </div>
-      </section>
+        <div class="freefire-portrait"><img src="assets/images/free-fire-estilo.webp" alt="Retrato de GenesiGirl con estilo gamer neón" width="840" height="1200" loading="lazy" decoding="async"></div>
+      </div></div></section>
     </main>
-    <footer class="footer"><div class="container footer-inner"><div class="brand brand-footer"><span class="brand-name">Genesi<span>Girl</span></span></div><div class="footer-right"><p>© <span id="copyrightYear">2026</span> GenesiGirl · Todos los derechos reservados.</p><p>Contenido promocional para mayores de 18 años. No compartas material sin autorización.</p></div></div></footer>
+    <footer class="footer"><div class="container footer-inner"><strong>Genesi<span>Girl</span> 🇭🇳</strong><small>© <span id="copyrightYear">2026</span> · Espacio para mayores de 18 años.</small></div></footer>
   </div>
-  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lightboxTitle"><div class="lightbox-backdrop" data-close="true"></div><div class="lightbox-content"><div class="lightbox-toolbar"><span id="lightboxTitle">Vista previa</span><button class="lightbox-close" id="lightboxClose" type="button" aria-label="Cerrar vista previa">✕</button></div><div class="lightbox-media" id="lightboxMedia"></div></div></div>
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lightboxTitle"><div class="lightbox-overlay" data-close="true"></div><div class="lightbox-panel"><div class="lightbox-head"><span id="lightboxTitle">Galería</span><button id="lightboxClose" type="button" aria-label="Cerrar">✕</button></div><div id="lightboxMedia" class="lightbox-media"></div></div></div>
 </body>
 </html>

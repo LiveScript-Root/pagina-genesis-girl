@@ -1,12 +1,15 @@
-GENESIGIRL — ENLACES PENDIENTES
+ENLACES PENDIENTES DE GENESIGIRL
 
-Abre config/content.js y escribe las direcciones HTTPS verificadas en cada campo url: ''.
+Todavia no hay enlaces de redes de ejemplo inventados. Los agregaremos cuando los proporciones.
+Para actualizarlos luego se usa config/content.js dentro de socials[...].url.
 
-Grupo de WhatsApp:
-WhatsApp contacto:
-Telegram canal oficial:
-Telegram canales de respaldo:
-Telegram canal VIP por Stars:
-TikTok:
+Telegram: Canal oficial
+Telegram: Canales de respaldo
+Telegram: Canal VIP por Stars
+WhatsApp: Grupo de WhatsApp
+WhatsApp: Contacto personal
+TikTok
+Contenido exclusivo y pagos
 
-No incluimos enlaces ficticios. Los botones se mostrarán con la etiqueta «Próximamente» hasta que se rellenen.
+Enlace de Garena para enviar diamantes (YA configurado): https://pagostore.garena.com/
+UID Free Fire (YA configurado): 14435480254

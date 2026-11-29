@@ -1,0 +1,15 @@
+GENESIGIRL - V5 PARA AGREGAR ARCHIVOS
+
+1) DESCOMPRIME el ZIP en tu Escritorio.
+2) Abre la carpeta pagina-genesis-girl.
+3) Dentro de GALERIA mete TODAS las fotos y videos de la galeria, sin separar por carpetas.
+4) Dentro de VIDEO PERFIL coloca el video de la portada principal (vertical, MP4).
+5) Si quieres ver las fotos recien agregadas en tu PC, ejecuta ACTUALIZAR_GALERIA.ps1 desde PowerShell (hay que permitir scripts locales si Windows lo bloquea). Si prefieres no ejecutar nada, no hace falta: mandame el ZIP actualizado y yo conecto tus archivos.
+6) Vuelve a comprimir la carpeta pagina-genesis-girl y enviala a ChatGPT.
+
+Se conservaron las fotos anteriores de la galeria y el video de ejemplo en la carpeta GALERIA. Puedes borrar esas copias si prefieres sustituirlas.
+La imagen del apartado de Free Fire ya tiene el estilo gamer morado. Ya no incluye la captura antigua ni muestra el nivel o MAX.
+
+IMPORTANTE: NO SE SUBIO NADA A GITHUB EN ESTA VERSION.
+El ZIP contiene material de exhibicion ya suministrado; NO son originales privados.
+Una pagina web publica NO puede impedir por completo capturas o copias de archivos visibles, aunque se escondan los botones de descargar.
