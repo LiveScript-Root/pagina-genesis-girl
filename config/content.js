@@ -5,7 +5,7 @@ window.GENESIS_CONTENT = {
     // Cuando tengas un video, guárdalo en VIDEO PERFIL y ejecuta ACTUALIZAR_GALERIA.ps1.
     backgroundAudio: '', // La pista completa de Pacto se carga desde sus partes optimizadas
     backgroundAudioParts: ['assets/audio/pacto/part01.b64', 'assets/audio/pacto/part02.b64', 'assets/audio/pacto/part03.b64', 'assets/audio/pacto/part04.b64', 'assets/audio/pacto/part05.b64', 'assets/audio/pacto/part06.b64'],
-    backgroundVolume: 0.095, // Volumen de fondo tenue (9.5 %)
+    backgroundVolume: 0.04, // Volumen ambiental reducido (4 %)
     heroVideo: 'VIDEO PERFIL/2026-09-20_000002773.mp4',
   },
   // WhatsApp PERSONAL. No utilizar este enlace para un grupo o canal.

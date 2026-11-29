@@ -142,8 +142,11 @@ img,video{max-width:100%;}
 /* V11: gotas visibles pero TRANSPARENTES; nunca interceptan clics. */
 .rain-overlay{position:fixed;inset:0;width:100%;height:100%;z-index:510;opacity:.58;pointer-events:none!important;user-select:none;mix-blend-mode:screen}
 body.is-locked .rain-overlay,body.is-unlocked .rain-overlay{opacity:.58}
-.music-toggle{position:fixed;right:14px;bottom:max(16px,env(safe-area-inset-bottom));z-index:520;display:inline-flex;align-items:center;justify-content:center;min-height:44px;gap:7px;padding:10px 15px;border:1px solid #b06ff6;border-radius:999px;background:#190b28f0;color:#f5dafa;font-size:12px;font-weight:800;box-shadow:0 4px 24px #8227c64d;backdrop-filter:blur(10px);transition:box-shadow .2s,transform .2s}
+.music-toggle{position:fixed;left:14px;right:auto;top:calc(86px + env(safe-area-inset-top,0px));bottom:auto;z-index:520;display:inline-flex;align-items:center;justify-content:center;min-height:44px;gap:7px;padding:10px 15px;border:1px solid #b06ff6;border-radius:999px;background:#190b28f0;color:#f5dafa;font-size:12px;font-weight:800;box-shadow:0 4px 24px #8227c64d;backdrop-filter:blur(10px);transition:box-shadow .2s,transform .2s}
 .music-toggle:hover{box-shadow:0 0 25px #aa39fc75;transform:translateY(-2px)}
 .music-toggle[aria-pressed="true"]{border-color:#d69cfa;color:#fff}
 body.is-locked .music-toggle{display:none}
 @media(prefers-reduced-motion:reduce){.music-toggle{transition:none}}
+
+/* V14: control de musica arriba a la izquierda, debajo del encabezado. */
+@media(max-width:720px){.music-toggle{top:calc(77px + env(safe-area-inset-top,0px));left:12px;right:auto;bottom:auto}}
