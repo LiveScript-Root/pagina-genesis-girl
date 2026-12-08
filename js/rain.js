@@ -1,79 +1,12 @@
 "use strict";
-// Lluvia de neón TRANSPARENTE. Capa visual no interactiva.
-(() => {
-  const canvas = document.createElement("canvas");
-  canvas.className = "rain-overlay";
-  canvas.setAttribute("aria-hidden", "true");
-  canvas.setAttribute("role", "presentation");
-  document.body.append(canvas);
-  const ctx = canvas.getContext("2d", { alpha: true });
-  if (!ctx) { canvas.remove(); return; }
-  const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  let width = 0, height = 0, drops = [], raf = 0, previous = 0;
-  const random = (a, b) => a + Math.random() * (b - a);
-  function initialize(drop, atTop = false) {
-    drop.x = random(-35, width + 35);
-    drop.y = atTop ? random(-70, -5) : random(-10, height);
-    drop.speed = random(125, 270);
-    drop.drift = random(-27, -12);
-    drop.length = random(16, 37);
-    drop.alpha = random(0.24, 0.47);
-    drop.lineWidth = random(0.85, 1.4);
-    drop.color = Math.random() < 0.17 ? "250,153,248" : (Math.random() < 0.35 ? "192,161,255" : "222,224,255");
-  }
-  function render() {
-    ctx.clearRect(0, 0, width, height);
-    ctx.lineCap = "round";
-    for (const d of drops) {
-      ctx.beginPath();
-      ctx.strokeStyle = "rgba(" + d.color + "," + d.alpha + ")";
-      ctx.lineWidth = d.lineWidth;
-      ctx.moveTo(d.x, d.y);
-      ctx.lineTo(d.x + d.drift * .09, d.y + d.length);
-      ctx.stroke();
-    }
-  }
-  function resize() {
-    width = Math.max(1, window.innerWidth);
-    height = Math.max(1, window.innerHeight);
-    const pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
-    canvas.width = Math.floor(width * pixelRatio);
-    canvas.height = Math.floor(height * pixelRatio);
-    ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
-    const count = Math.min(110, Math.max(47, Math.round(width / 7)));
-    drops = Array.from({ length: count }, () => {
-      const drop = {};
-      initialize(drop);
-      return drop;
-    });
-    render();
-  }
-  function tick(now) {
-    raf = 0;
-    if (document.hidden || motion.matches) return;
-    const seconds = Math.min((now - (previous || now)) / 1000, .06);
-    previous = now;
-    for (const drop of drops) {
-      drop.x += drop.drift * seconds;
-      drop.y += drop.speed * seconds;
-      if (drop.y > height + 40 || drop.x < -40) initialize(drop, true);
-    }
-    render();
-    raf = window.requestAnimationFrame(tick);
-  }
-  function begin() {
-    if (raf || document.hidden || motion.matches) return;
-    previous = 0;
-    raf = window.requestAnimationFrame(tick);
-  }
-  function halt() {
-    if (raf) cancelAnimationFrame(raf);
-    raf = 0;
-    render(); // en movimiento reducido sigue visible pero sin animación
-  }
-  resize();
-  begin();
-  window.addEventListener("resize", () => { resize(); begin(); }, { passive: true });
-  document.addEventListener("visibilitychange", () => { if (document.hidden) halt(); else begin(); });
-  motion.addEventListener?.("change", () => { if (motion.matches) halt(); else begin(); });
+(()=>{
+ const c=document.createElement('canvas');c.className='rain-overlay';c.setAttribute('aria-hidden','true');document.body.append(c);
+ const ctx=c.getContext('2d');if(!ctx){c.remove();return;}
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');let w=0,h=0,d=[],raf=0,last=0;
+ function drop(top){return{x:Math.random()*w,y:top?-40:Math.random()*h,v:90+Math.random()*120,l:12+Math.random()*23,a:.20+Math.random()*.23,dx:-8-Math.random()*12}}
+ function resize(){let pr=Math.min(devicePixelRatio||1,1.5);w=innerWidth;h=innerHeight;c.width=Math.ceil(w*pr);c.height=Math.ceil(h*pr);ctx.setTransform(pr,0,0,pr,0,0);d=Array.from({length:Math.min(95,Math.max(32,Math.floor(w/10)))},()=>drop(false));render()}
+ function render(){ctx.clearRect(0,0,w,h);ctx.lineWidth=1.1;for(const q of d){ctx.beginPath();ctx.strokeStyle='rgba(220,188,255,'+q.a+')';ctx.moveTo(q.x,q.y);ctx.lineTo(q.x+q.dx*.1,q.y+q.l);ctx.stroke()}}
+ function draw(now){raf=0;if(document.hidden||reduced.matches)return;const dt=Math.min(.05,(now-(last||now))/1000);last=now;for(let i=0;i<d.length;i++){const q=d[i];q.y+=q.v*dt;q.x+=q.dx*dt;if(q.y>h+35||q.x< -30)d[i]=drop(true)}render();raf=requestAnimationFrame(draw)}
+ function run(){if(!raf&&!document.hidden&&!reduced.matches){last=0;raf=requestAnimationFrame(draw)}}
+ resize();run();window.addEventListener('resize',()=>{resize();run()},{passive:true});document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf);raf=0}else run()});reduced.addEventListener?.('change',()=>{if(reduced.matches){cancelAnimationFrame(raf);raf=0;render()}else run()});
 })();

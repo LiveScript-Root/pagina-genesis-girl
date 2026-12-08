@@ -16,11 +16,18 @@ Get-ChildItem -LiteralPath $Galeria -File | Sort-Object Name | ForEach-Object {
     if($ImgExt -contains $ext) {$media += @{ type = 'photo'; src = 'GALERIA/' + $_.Name }}
     elseif($VidExt -contains $ext) {
         $item = @{ type = 'video'; src = 'GALERIA/' + $_.Name }
-        $thumbnail = Join-Path $Posters ($_.BaseName + '.webp')
+        # Dar prioridad a la portada optimizada, generada desde un fotograma real del video.
+        $posterNew = Join-Path $Posters ($_.BaseName + '-preview.webp')
+        $poster4k = Join-Path $Posters ($_.BaseName + '-4k.webp')
+        $posterOld = Join-Path $Posters ($_.BaseName + '.webp')
+        if(Test-Path -LiteralPath $posterNew){$thumbnail = $posterNew}
+        elseif(Test-Path -LiteralPath $poster4k){$thumbnail = $poster4k}
+        elseif(Test-Path -LiteralPath $posterOld){$thumbnail = $posterOld}
+        else{$thumbnail = $posterNew}
         if(-not (Test-Path -LiteralPath $thumbnail) -and $Ffmpeg){
-            & $Ffmpeg.Source -hide_banner -loglevel error -y -ss '00:00:00.7' -i $_.FullName -frames:v 1 -vf 'scale=480:-2' -quality 76 -map_metadata -1 $thumbnail
+            & $Ffmpeg.Source -hide_banner -loglevel error -y -ss '00:00:00.8' -i $_.FullName -frames:v 1 -vf 'scale=1080:-2:flags=lanczos,unsharp=5:5:0.4' -c:v libwebp -quality 86 -map_metadata -1 $thumbnail
         }
-        if(Test-Path -LiteralPath $thumbnail){$item.poster = 'assets/images/video-posters/' + $_.BaseName + '.webp'}
+        if(Test-Path -LiteralPath $thumbnail){$item.poster = 'assets/images/video-posters/' + [System.IO.Path]::GetFileName($thumbnail)}
         $media += $item
     }
 }

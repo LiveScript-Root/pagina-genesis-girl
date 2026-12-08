@@ -1,17 +1,16 @@
-GENESIGIRL - V5 PARA AGREGAR ARCHIVOS
+GENESIGIRL V22 — GALERÍA AMPLIADA, AÚN NO PUBLICADA
 
-1) DESCOMPRIME el ZIP en tu Escritorio.
-2) Abre la carpeta pagina-genesis-girl.
-3) Dentro de GALERIA mete TODAS las fotos y videos de la galeria, sin separar por carpetas.
-4) Dentro de VIDEO PERFIL coloca el video de la portada principal (vertical, MP4).
-5) Si quieres ver las fotos recien agregadas en tu PC, ejecuta ACTUALIZAR_GALERIA.ps1 desde PowerShell (hay que permitir scripts locales si Windows lo bloquea). Si prefieres no ejecutar nada, no hace falta: mandame el ZIP actualizado y yo conecto tus archivos.
-6) Vuelve a comprimir la carpeta pagina-genesis-girl y enviala a ChatGPT.
+La galería contiene 14 videos: 8 añadidos en esta entrega y 6 conservados de la versión anterior.
+No se encontraron fotografías nuevas dentro del ZIP enviado.
 
-Se conservaron las fotos anteriores de la galeria y el video de ejemplo en la carpeta GALERIA. Puedes borrar esas copias si prefieres sustituirlas.
-La imagen del apartado de Free Fire ya tiene el estilo gamer morado. Ya no incluye la captura antigua ni muestra el nivel o MAX.
+Las portadas de los 14 videos ya están generadas y conectadas.
+Los tres videos que llegaron en HEVC fueron convertidos a H.264 para navegadores.
+El proyecto conserva la canción de fondo y el video principal.
 
-IMPORTANTE: NO SE SUBIO NADA A GITHUB EN ESTA VERSION.
-El ZIP contiene material de exhibicion ya suministrado; NO son originales privados.
-Una pagina web publica NO puede impedir por completo capturas o copias de archivos visibles, aunque se escondan los botones de descargar.
+Para añadir más contenido después:
+1. Coloca las fotos o videos nuevos dentro de GALERIA (todos juntos, sin subcarpetas).
+2. Puedes ejecutar ACTUALIZAR_GALERIA.ps1 en Windows, si tienes ffmpeg instalado, o enviarme el ZIP actualizado.
+3. Comprueba la galería en PC y celular antes de publicar.
 
-V6: Los videos muestran miniaturas reales. Para generar nuevas miniaturas instala ffmpeg y ejecuta ACTUALIZAR_GALERIA.ps1. Las redes aparecen agrupadas y el WhatsApp de capturas se configura en config/content.js.
+IMPORTANTE: estos archivos todavía NO se han subido a GitHub.
+Al publicarlos en GitHub Pages, los visitantes podrán copiar los medios desde el navegador aunque no haya botones visibles de descarga.

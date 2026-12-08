@@ -1,32 +1,32 @@
-# GenesiGirl V17 — enlaces configurados
+# GenesiGirl — vista previa V22 (NO PUBLICADA)
 
-Web estática local con acceso 18+ básico, video de portada pendiente, redes sociales destacadas, galería compartida, cinta en movimiento y Free Fire al final.
+Esta es la copia preparada para añadir más fotos y videos, no se ha publicado ni modificado GitHub.
 
-## Carpetas que editarás
+## Contenido
+- Portada con video real, bloqueo informativo +18 y música de fondo (0.5 %).
+- Redes sociales y botones oficiales Telegram (canal, dos respaldos, VIP) y WhatsApp personal.
+- Galería con 14 videos: 8 añadidos y los 6 anteriores restaurados, con portadas individuales en WebP de 1080 × 1920.
+- Apartado Free Fire con UID, diamantes y comprobante por WhatsApp.
+- Franja neón, luces suaves y lluvia transparente.
 
-- **GALERIA/**: fotos y videos ilimitados de la galería (hay 3 fotos y 1 video de la versión anterior). Se actualiza `config/gallery-data.js` con `ACTUALIZAR_GALERIA.ps1` o cuando devuelvas el ZIP.
-- **VIDEO PERFIL/**: video vertical que sustituye la foto de perfil. Se conecta al ejecutar el mismo script o al devolver el ZIP.
+## Formatos y compatibilidad
+- Videos `.mp4` compatibles con H.264/AAC para móviles y PC.
+- Las tres grabaciones nuevas en HEVC se entregan en H.264; no se incluye un duplicado HEVC dentro de la web.
+- Las portadas están basadas en fotogramas reales, sin inventar resolución 4K.
+- Los medios web pasan por una limpieza de metadatos; no se garantiza impedir que un visitante los copie.
 
-## Arranque
+## Añadir contenido
+Coloca todos los archivos nuevos juntos en `GALERIA/`; no se necesitan subcarpetas ni cambios de nombre.
+Puedes ejecutar `ACTUALIZAR_GALERIA.ps1` (requiere ffmpeg para portadas) o devolver la carpeta comprimida y conectaremos cada archivo nuevo al manifiesto
+`config/gallery-data.js`, generando miniaturas de video. No se sube nada sin revisión.
 
-Abrir `index.html` en Chrome/Edge. La pantalla 18+ no sustituye verificación legal de edad.
+## Seguridad y privacidad
+El acceso +18 es una confirmación, no verifica la identidad. La web no puede evitar por completo
+la descarga, la grabación ni la captura de pantalla de los archivos enviados al navegador.
+No subas originales que no autorices a distribuir.
 
-## Configuración
+## Enlaces
+Configurar los enlaces en `config/content.js`. Los enlaces ya están actualizados según las instrucciones del 8 de diciembre de 2026.
 
-- `config/content.js`: texto y enlaces sociales; dejar `url: ''` si aún no existe.
-- `config/gallery-data.js`: lista de fotos y videos generada automáticamente.
-
-## Publicación
-
-Todavía **NO** subir esta versión a GitHub. Antes de publicar en un repositorio público, revisar cuidadosamente todo el contenido de GALERIA y VIDEO PERFIL. Los visitantes podrán acceder a los archivos multimedia incluidos en una web pública. Las opciones visibles para descargar están desactivadas, no existe protección absoluta contra capturas o extracción de archivos. Si alguna foto o video es privado, mantenerlo fuera del despliegue.
-
-
-## Portadas de video 4K (V7)
-Las seis portadas .webp miden 2160 x 3840 píxeles. Son fotogramas reales de videos originales 720 x 1280 mejorados y ampliados; el escalado no recupera detalles que la fuente no tenía. Las miniaturas están en assets/images/video-posters/ y enlazadas desde config/gallery-data.js.
-
-### WhatsApp personal
-
-El enlace `https://wa.me/qr/REDJXRLDGAYMJ1?s=r` se utiliza **solamente** para el contacto personal y para el botón de enviar captura de diamantes. No es un grupo ni canal. El visitante deberá adjuntar la captura manualmente.
-
-## Enlaces configurados (V17)
-`config/content.js` administra los enlaces. Para un destino directo utiliza `url`; para varias opciones utiliza `links`. Los respaldos y los ocho accesos de Unlockt.me se despliegan en el apartado de redes, sin numeración ni títulos de contenidos inventados. WhatsApp sigue siendo un enlace personal.
+## Publicación V22
+Los videos verticales de mayor tamaño se optimizaron a H.264 para distribución web. Los seis videos existentes se conservaron, con sus miniaturas renovadas. La música utiliza las partes de audio publicadas previamente, evitando duplicar el archivo MP3 en el repositorio.
