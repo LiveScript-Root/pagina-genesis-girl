@@ -47,7 +47,7 @@
     const text=element('span','social-text-v21');
     const heading=element('span','social-title-v21');heading.append(element('strong','',social.name));
     if(id==='telegram-oficial') {const check=element('span','social-official-v21','✓');check.setAttribute('aria-label','Canal oficial');heading.append(check);}
-    if(id==='telegram-vip') {const star=element('span','social-vip-v21','✦');star.setAttribute('aria-hidden','true');heading.append(star);}
+    if(id==='telegram-vip') {const star=element('span','social-vip-v21');star.setAttribute('aria-hidden','true');const starImg=element('img');starImg.src='assets/icons/stars.svg';starImg.alt='';starImg.width=32;starImg.height=32;star.append(starImg);heading.append(star);}
     text.append(heading,element('small','',social.subtitle||''));
     const action=element('span','social-action-v21',id==='whatsapp-contacto'?'Escríbeme':id==='telegram-vip'?'Entrar al VIP':'Entrar');action.setAttribute('aria-hidden','true');
     card.append(icon,text,action);socialLinks.append(card);

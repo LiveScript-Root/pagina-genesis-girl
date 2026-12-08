@@ -10,8 +10,8 @@ window.GENESIS_CONTENT = {
   whatsappCapture: 'https://wa.me/qr/REDJXRLDGAYMJ1?s=r',
   socials: [
     {id:'telegram-oficial',name:'Canal oficial',subtitle:'Mis novedades y mensajes privados gratis',url:'https://t.me/GirlHNGenesi',icon:'telegram',platform:'telegram'},
-    {id:'telegram-respaldo',name:'Canal R-1',subtitle:'Mi primer canal de respaldo',url:'https://t.me/+dc8Vkw0BO-cyNWJh',icon:'telegram',platform:'telegram'},
-    {id:'telegram-backup',name:'Canal R-2',subtitle:'Mi segundo canal de respaldo',url:'https://t.me/+QZYjVzJRZmY0MzAx',icon:'telegram',platform:'telegram'},
+    {id:'telegram-respaldo',name:'Canal de respaldo',subtitle:'Para que no me pierdas la pista 💜',url:'https://t.me/+dc8Vkw0BO-cyNWJh',icon:'telegram',platform:'telegram'},
+    {id:'telegram-backup',name:'Canal alternativo',subtitle:'Otro rinconcito donde encontrarme ✨',url:'https://t.me/+QZYjVzJRZmY0MzAx',icon:'telegram',platform:'telegram'},
     {id:'telegram-vip',name:'Canal VIP',subtitle:'Contenido más atrevido y explícito · +18',url:'https://t.me/+Osh4v_VvuS8yODY5',icon:'telegram',platform:'telegram'},
     {id:'whatsapp-contacto',name:'WhatsApp personal',subtitle:'Contenido a la venta por mensaje privado',url:'https://wa.me/qr/REDJXRLDGAYMJ1?s=r',icon:'whatsapp',platform:'whatsapp'}
   ]

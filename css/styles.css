@@ -178,3 +178,15 @@ body{background:radial-gradient(ellipse 850px 600px at 83% 11%,#35104a44,transpa
  .gallery-card:hover{transform:none}
 }
 @media(prefers-reduced-motion:reduce){.social-hub-v21:before,.spark-dot,.pulse-point{animation:none}.social-card-v21,.gallery-card{transition:none}}
+
+/* V23: estrella VIP dorada, gran brillo y botones de respaldo legibles */
+.social-card-v21.vip{--card:#f4b34e;background:linear-gradient(115deg,#361527,#2b1232 59%,#2a172a);border-color:#e4ad5380;box-shadow:0 0 32px #ffa94e1b,0 12px 35px #0006}
+.social-card-v21.vip:hover,.social-card-v21.vip:focus-visible{border-color:#ffdf82;box-shadow:0 0 37px #ffa94e40,0 14px 45px #0007}
+.social-card-v21.vip .social-icon-v21{background:linear-gradient(135deg,#e8b647,#c96cdb);box-shadow:0 0 23px #edb84f50}
+.social-vip-v21{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:none;width:36px;height:36px;margin:-7px 0;filter:drop-shadow(0 0 7px #ffb53fdd);animation:vip-gold-pulse 3.2s ease-in-out infinite}
+.social-vip-v21 img{display:block;width:31px;height:31px;object-fit:contain;filter:drop-shadow(0 0 5px #ffc663aa)}
+.social-vip-v21::after{content:'✦';position:absolute;right:-7px;top:-2px;color:#fff8c5;font-size:13px;line-height:1;text-shadow:0 0 9px #ffc244;animation:vip-sparkle 2.3s ease-in-out infinite alternate}
+@keyframes vip-gold-pulse{0%,100%{transform:scale(1) rotate(-5deg);filter:drop-shadow(0 0 6px #ffb53fa3)}50%{transform:scale(1.15) rotate(7deg);filter:drop-shadow(0 0 15px #ffd965)}}
+@keyframes vip-sparkle{from{opacity:.45;transform:scale(.7)}to{opacity:1;transform:scale(1.24)}}
+@media(max-width:720px){.social-vip-v21{width:30px;height:30px;margin:-5px 0}.social-vip-v21 img{width:27px;height:27px}.social-vip-v21::after{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.social-vip-v21,.social-vip-v21::after{animation:none}}
