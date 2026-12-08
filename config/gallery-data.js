@@ -1,73 +1,58 @@
-/* GenesiGirl V22. Galería generada a partir de los videos enviados. */
+/* GenesiGirl V24: exclusivamente los 11 videos elegidos, en su orden original. */
 window.GENESIS_GALLERY = [
   {
     "type": "video",
-    "src": "GALERIA/1208 (1s).mp4",
-    "poster": "assets/images/video-posters/1208 (1s)-preview.webp"
+    "src": "GALERIA/Genesis 1 (1).mp4",
+    "poster": "assets/images/video-posters/Genesis 1 (1)-preview.webp"
   },
   {
     "type": "video",
-    "src": "GALERIA/1208(1).mp4",
-    "poster": "assets/images/video-posters/1208(1)-preview.webp"
+    "src": "GALERIA/Genesis 1 (2).mp4",
+    "poster": "assets/images/video-posters/Genesis 1 (2)-preview.webp"
   },
   {
     "type": "video",
-    "src": "GALERIA/1208(2).mp4",
-    "poster": "assets/images/video-posters/1208(2)-preview.webp"
+    "src": "GALERIA/Genesis 1 (3).mp4",
+    "poster": "assets/images/video-posters/Genesis 1 (3)-preview.webp"
   },
   {
     "type": "video",
-    "src": "GALERIA/1208.mp4",
-    "poster": "assets/images/video-posters/1208-preview.webp"
+    "src": "GALERIA/Genesis 1 (4).mp4",
+    "poster": "assets/images/video-posters/Genesis 1 (4)-preview.webp"
   },
   {
     "type": "video",
-    "src": "GALERIA/12a08 (1).mp4",
-    "poster": "assets/images/video-posters/12a08 (1)-preview.webp"
+    "src": "GALERIA/Genesis 1 (5).mp4",
+    "poster": "assets/images/video-posters/Genesis 1 (5)-preview.webp"
   },
   {
     "type": "video",
-    "src": "GALERIA/historia_000001138.mp4",
-    "poster": "assets/images/video-posters/historia_000001138-preview.webp"
+    "src": "GALERIA/Genesis 1 (6).mp4",
+    "poster": "assets/images/video-posters/Genesis 1 (6)-preview.webp"
   },
   {
     "type": "video",
-    "src": "GALERIA/historia_000001198.mp4",
-    "poster": "assets/images/video-posters/historia_000001198-preview.webp"
+    "src": "GALERIA/Genesis 1 (7).mp4",
+    "poster": "assets/images/video-posters/Genesis 1 (7)-preview.webp"
   },
   {
     "type": "video",
-    "src": "GALERIA/historia_000001215.mp4",
-    "poster": "assets/images/video-posters/historia_000001215-preview.webp"
+    "src": "GALERIA/Genesis 1 (8).mp4",
+    "poster": "assets/images/video-posters/Genesis 1 (8)-preview.webp"
   },
   {
     "type": "video",
-    "src": "GALERIA/historia_000000756.mp4",
-    "poster": "assets/images/video-posters/historia_000000756-preview.webp"
+    "src": "GALERIA/Genesis 1 (9).mp4",
+    "poster": "assets/images/video-posters/Genesis 1 (9)-preview.webp"
   },
   {
     "type": "video",
-    "src": "GALERIA/historia_000000846.mp4",
-    "poster": "assets/images/video-posters/historia_000000846-preview.webp"
+    "src": "GALERIA/Genesis 1 (10).mp4",
+    "poster": "assets/images/video-posters/Genesis 1 (10)-preview.webp"
   },
   {
     "type": "video",
-    "src": "GALERIA/historia_000000884.mp4",
-    "poster": "assets/images/video-posters/historia_000000884-preview.webp"
-  },
-  {
-    "type": "video",
-    "src": "GALERIA/historia_000000971.mp4",
-    "poster": "assets/images/video-posters/historia_000000971-preview.webp"
-  },
-  {
-    "type": "video",
-    "src": "GALERIA/historia_000001017.mp4",
-    "poster": "assets/images/video-posters/historia_000001017-preview.webp"
-  },
-  {
-    "type": "video",
-    "src": "GALERIA/historia_000001057.mp4",
-    "poster": "assets/images/video-posters/historia_000001057-preview.webp"
+    "src": "GALERIA/Genesis 1 (11).mp4",
+    "poster": "assets/images/video-posters/Genesis 1 (11)-preview.webp"
   }
 ];
