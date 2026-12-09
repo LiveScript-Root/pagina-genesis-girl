@@ -29,17 +29,17 @@
   byId('copyrightYear').textContent=new Date().getFullYear();
   const heroFile=localPath(config.site?.heroVideo||'');
   if(heroFile&&/\.(mp4|webm)$/i.test(heroFile)){const video=byId('heroVideo');video.src=heroFile;video.hidden=false;byId('heroVideoPlaceholder').hidden=true;video.addEventListener('contextmenu',e=>e.preventDefault());video.play().catch(()=>{});}
-  // Una sola sección: Telegram, respaldo, VIP y contacto directo.
+  // Una sola sección: canales de Telegram y contacto directo por WhatsApp.
   const socialLinks=byId('socialLinks');
   const socialItems=new Map((config.socials||[]).map(s=>[s.id,s]));
-  const socialOrder=['telegram-oficial','telegram-respaldo','telegram-backup','telegram-vip','whatsapp-contacto'];
+  const socialOrder=['telegram-oficial','telegram-respaldo','telegram-backup','whatsapp-contacto'];
   const notice=element('div','app-toast');notice.setAttribute('role','status');notice.setAttribute('aria-live','polite');document.body.append(notice);
   let noticeTimer;
   function showNotice(msg){notice.textContent=msg;notice.classList.add('visible');clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>notice.classList.remove('visible'),3300);}
   for(const id of socialOrder){
     const social=socialItems.get(id);if(!social)continue;
     const href=safeUrl(social.url);
-    const card=element(href?'a':'button','social-card-v21 '+(id==='telegram-oficial'?'primary ':'')+(id==='telegram-vip'?'vip ':'')+(id==='whatsapp-contacto'?'whatsapp ':'')+(id==='telegram-respaldo'||id==='telegram-backup'?'backup ':'')+(href?'':'pending'));
+    const card=element(href?'a':'button','social-card-v21 '+(id==='telegram-oficial'?'primary ':'')+(id==='whatsapp-contacto'?'whatsapp ':'')+(id==='telegram-respaldo'||id==='telegram-backup'?'backup ':'')+(href?'':'pending'));
     if(href){card.href=href;card.target='_blank';card.rel='noopener noreferrer external';card.referrerPolicy='no-referrer';}
     else {card.type='button';card.addEventListener('click',()=>showNotice('Este enlace está pendiente.'));}
     const icon=element('span','social-icon-v21');
@@ -47,9 +47,8 @@
     const text=element('span','social-text-v21');
     const heading=element('span','social-title-v21');heading.append(element('strong','',social.name));
     if(id==='telegram-oficial') {const check=element('span','social-official-v21','✓');check.setAttribute('aria-label','Canal oficial');heading.append(check);}
-    if(id==='telegram-vip') {const star=element('span','social-vip-v21');star.setAttribute('aria-hidden','true');const starImg=element('img');starImg.src='assets/icons/stars.svg';starImg.alt='';starImg.width=32;starImg.height=32;star.append(starImg);heading.append(star);}
     text.append(heading,element('small','',social.subtitle||''));
-    const action=element('span','social-action-v21',id==='whatsapp-contacto'?'Escríbeme':id==='telegram-vip'?'Entrar al VIP':'Entrar');action.setAttribute('aria-hidden','true');
+    const action=element('span','social-action-v21',id==='whatsapp-contacto'?'Escríbeme':'Entrar');action.setAttribute('aria-hidden','true');
     card.append(icon,text,action);socialLinks.append(card);
   }
   const galleryGrid=byId('galleryGrid');const gallery=(window.GENESIS_GALLERY||[]).filter(item=>item&&(item.type==='photo'||item.type==='video')&&!!localPath(item.src));

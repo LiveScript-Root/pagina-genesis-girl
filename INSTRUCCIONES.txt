@@ -1,16 +1,12 @@
-GENESIGIRL V22 — GALERÍA AMPLIADA, AÚN NO PUBLICADA
+GENESIGIRL V25 — SIN CANAL VIP NI MÚSICA DE FONDO
 
-La galería contiene 14 videos: 8 añadidos en esta entrega y 6 conservados de la versión anterior.
-No se encontraron fotografías nuevas dentro del ZIP enviado.
+Contiene exclusivamente 11 videos de la galería: Genesis 1 (1).mp4 hasta Genesis 1 (11).mp4, con sus 11 portadas.
+Canales disponibles: oficial, respaldo y alternativo. WhatsApp personal permanece habilitado.
+No se incluye canal VIP ni música ambiental, botón de pausa o archivos de audio.
 
-Las portadas de los 14 videos ya están generadas y conectadas.
-Los tres videos que llegaron en HEVC fueron convertidos a H.264 para navegadores.
-El proyecto conserva la canción de fondo y el video principal.
+Para añadir contenido nuevo:
+1. Coloca los nuevos archivos dentro de GALERIA (sin subcarpetas).
+2. Ejecuta ACTUALIZAR_GALERIA.ps1 si tienes ffmpeg o edita config/gallery-data.js.
+3. Revisa los cambios antes de publicar en GitHub.
 
-Para añadir más contenido después:
-1. Coloca las fotos o videos nuevos dentro de GALERIA (todos juntos, sin subcarpetas).
-2. Puedes ejecutar ACTUALIZAR_GALERIA.ps1 en Windows, si tienes ffmpeg instalado, o enviarme el ZIP actualizado.
-3. Comprueba la galería en PC y celular antes de publicar.
-
-IMPORTANTE: estos archivos todavía NO se han subido a GitHub.
-Al publicarlos en GitHub Pages, los visitantes podrán copiar los medios desde el navegador aunque no haya botones visibles de descarga.
+ADVERTENCIA: Los medios publicados en GitHub Pages pueden ser copiados por visitantes aunque se oculten las opciones visibles de descarga.
